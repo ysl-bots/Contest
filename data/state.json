@@ -104,17 +104,11 @@
       "first_seen": "2026-10-27",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "358840",
-        "title": "실손24 영상 공모전",
-        "url": "https://linkareer.com/activity/358840",
-        "host": "실손24",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:358856": {
       "title": "2026 사회보장 데이터를 활용한 AI 혁신 아이디어 경진대회",
@@ -245,19 +239,13 @@
       "title": "[총상금 2천만원] 비비드 RE: PLAY 6개 IP로 만드는 AI 영상 공모전",
       "host": "ARKaiN(아캐인)",
       "first_seen": "2026-10-27",
-      "apply_end": "2026-11-30",
+      "apply_end": "2026-12-13",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "359442",
-        "title": "[총상금 2천만원] 비비드 RE: PLAY 6개 IP로 만드는 AI 영상 공모전",
-        "url": "https://linkareer.com/activity/359442",
-        "host": "ARKaiN(아캐인)",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:359512": {
       "title": "[제3회] 매경 AI 광고 공모전 대한민국 AI 광고대상",
@@ -265,17 +253,11 @@
       "first_seen": "2026-10-27",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "359512",
-        "title": "[제3회] 매경 AI 광고 공모전 대한민국 AI 광고대상",
-        "url": "https://linkareer.com/activity/359512",
-        "host": "(주)오레이어(O'Layer corp)",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:359517": {
       "title": "[데이콘] 제주 AI·빅데이터 활용 AI Agent 개발 챌린지(~11/20)",
@@ -448,17 +430,11 @@
       "first_seen": "2026-10-27",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "359654",
-        "title": "두찜에서 맥북 네오 쏜다! 두찜 꿀조합 SNS 인증 이벤트",
-        "url": "https://linkareer.com/activity/359654",
-        "host": "주식회사 기영에프앤비",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:359668": {
       "title": "2026년 국방헬프콜 콘텐츠 공모전",
@@ -466,17 +442,11 @@
       "first_seen": "2026-10-27",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "359668",
-        "title": "2026년 국방헬프콜 콘텐츠 공모전",
-        "url": "https://linkareer.com/activity/359668",
-        "host": "국방부조사본부",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:359671": {
       "title": "2026 충남 문화CF 스타상 (청년예술부문) 공모",
@@ -707,17 +677,11 @@
       "first_seen": "2026-10-27",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "359860",
-        "title": "제7회 한국섬유패션디자인 콘테스트",
-        "url": "https://linkareer.com/activity/359860",
-        "host": "한국섬유패션산학협회",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:359892": {
       "title": "2027 KSPO 스포츠가치센터 슬로건 공모전",
@@ -742,17 +706,8 @@
       "first_seen": "2026-11-02",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "359946",
-        "title": "제6회 인천공항 여행 공모전 「내가 만드는 한국여행」",
-        "url": "https://linkareer.com/activity/359946",
-        "host": "인천국제공항공사",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:359961": {
       "title": "모두의 AI 정책브랜드 대국민 공모전",
@@ -985,17 +940,11 @@
       "first_seen": "2026-11-02",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "360377",
-        "title": "서울미래인재재단 대표 캐릭터 공모전 <서울의 미래, 새로운 얼굴>",
-        "url": "https://linkareer.com/activity/360377",
-        "host": "청년협동조합 몽땅",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:360379": {
       "title": "[총상금 1,500만 원] 2026 AI 활용 전국 대학생 창업 해커톤 대회 참가자 모집",
@@ -1045,17 +994,11 @@
       "first_seen": "2026-11-02",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "360416",
-        "title": "내가 다녀온 핫플 영상 공모전 (1차)",
-        "url": "https://linkareer.com/activity/360416",
-        "host": "주식회사 엠코스",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:360431": {
       "title": "[hy(한국야쿠르트)] 제1회 메치니코프 신제품 공모전",
@@ -1072,17 +1015,8 @@
       "first_seen": "2026-11-02",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "360436",
-        "title": "[외교부] 2026 한·중·일 3국 초·중·고 포스터 공모전",
-        "url": "https://linkareer.com/activity/360436",
-        "host": "외교부",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:360437": {
       "title": "한국해외인프라도시개발지원공사 KIND 뉴 슬로건 공모전",
@@ -1276,17 +1210,11 @@
       "first_seen": "2026-11-02",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "360641",
-        "title": "모두의 드라이브 핫플 영상 공모전",
-        "url": "https://linkareer.com/activity/360641",
-        "host": "주식회사 엠코스",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:360667": {
       "title": "한국보훈복지의료공단 소셜미디어 채널 만족도 설문조사 이벤트",
@@ -1433,17 +1361,8 @@
       "first_seen": "2026-11-02",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "360894",
-        "title": "타구·바쿠와 함께하는 신규 캐릭터 기념품 디자인 공모전",
-        "url": "https://linkareer.com/activity/360894",
-        "host": "대구교통공사",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:360954": {
       "title": "에이블리 에블프 퀸 선발대회",
@@ -1463,17 +1382,11 @@
       "first_seen": "2026-11-02",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "360963",
-        "title": "제 1회 하나증권 청년 금융아이디어 공모전",
-        "url": "https://linkareer.com/activity/360963",
-        "host": "하나증권",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:361045": {
       "title": "이번 11월 부여 어때 숏폼 공모",
@@ -1606,17 +1519,8 @@
       "first_seen": "2026-11-02",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "361065",
-        "title": "제7회 가산 환경사랑 어린이 미술대회",
-        "url": "https://linkareer.com/activity/361065",
-        "host": "광동제약",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:361066": {
       "title": "국가무형유산 상설공연 창작 콘텐츠 개발을 위한 대국민 아이디어 발굴대회",
@@ -1695,17 +1599,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "361287",
-        "title": "3·15의거 제66주년 기념 '제18회 3·15 청소년 영상제 UCC공모전'",
-        "url": "https://linkareer.com/activity/361287",
-        "host": "3·15의거기념사업회",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:361292": {
       "title": "[한국인터넷진흥원] 슬로건·캐릭터·사업 아이디어 공모!",
@@ -1741,17 +1639,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "361327",
-        "title": "제2회 Nitto Open Innovation Challenge",
-        "url": "https://linkareer.com/activity/361327",
-        "host": "한국닛또덴꼬(주)",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:361397": {
       "title": "새만금환경생태단지 가을 숏폼 공모전",
@@ -1759,17 +1651,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "361397",
-        "title": "새만금환경생태단지 가을 숏폼 공모전",
-        "url": "https://linkareer.com/activity/361397",
-        "host": "국립공원공단 새만금환경생태단지관리단",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:361452": {
       "title": "조코딩 AX인재전쟁 온라인 x 삼일PwC: 스펙·학력 없이 AI 역량으로 채용까지",
@@ -1804,17 +1690,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "361491",
-        "title": "태안군 반려동물 태안 여행 사진 공모전",
-        "url": "https://linkareer.com/activity/361491",
-        "host": "태안군",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:361492": {
       "title": "제1회 홍제천 상상더하기 공모전",
@@ -1849,17 +1729,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "361496",
-        "title": "2026년 쇼츠 영상 공모전 <중구 좋다 아이가~, 중구 숨은 매력 온(on)나> ​",
-        "url": "https://linkareer.com/activity/361496",
-        "host": "대구광역시 중구청",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:361497": {
       "title": "밀양 매운맛 쇼츠 공모전",
@@ -2002,17 +1876,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "361939",
-        "title": "[한국문학세상] 2026 설중매 문학상",
-        "url": "https://linkareer.com/activity/361939",
-        "host": "한국문학세상",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:361942": {
       "title": "[건강보험심사평가원] 첨단 산업 용어 다듬기 공모전",
@@ -2116,17 +1984,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "362125",
-        "title": "[속뜻사전교육출판사] 제22회 속뜻사전 꽃잎달기 사진 콘테스트",
-        "url": "https://linkareer.com/activity/362125",
-        "host": "속뜻사전교육출판사",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:362150": {
       "title": "나만의 텃밭을 보여주세요! 영상 공모 이벤트",
@@ -2161,17 +2023,8 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "362181",
-        "title": "제2회 서울대학교 SNU Commons 중앙도서관 융합 미디어 작품 공모전",
-        "url": "https://linkareer.com/activity/362181",
-        "host": "서울대학교 중앙도서관",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:362183": {
       "title": "[한국체육산업개발(주)] 공공데이터 활용 경진대회",
@@ -2188,17 +2041,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "362184",
-        "title": "제1회 동물사랑 디카시 공모전",
-        "url": "https://linkareer.com/activity/362184",
-        "host": "한국디카시인협회 서울북부지회",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:362185": {
       "title": "GoodNovel 제2회 대형 웹소설 공모전｜WRITE YOUR WORLD",
@@ -2273,17 +2120,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "362190",
-        "title": "2027 사회정서학습 수업사례 공모전",
-        "url": "https://linkareer.com/activity/362190",
-        "host": "유니세프 한국위원회",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:362191": {
       "title": "숏츠로 전하는 환경보건 이야기",
@@ -2348,17 +2189,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "362464",
-        "title": "[Atelier Team] 게임 COLORFLY 스테이지 BGM 공모전",
-        "url": "https://linkareer.com/activity/362464",
-        "host": "Atelier Team",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:362530": {
       "title": "2026년 제11회 히말라야 문예대전 작품 공모 기간 연장",
@@ -2375,17 +2210,11 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "362552",
-        "title": "2026 전국 우리쌤 자랑대회",
-        "url": "https://linkareer.com/activity/362552",
-        "host": "교보교육재단",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:362553": {
       "title": "제11회 디멘시아문학상 공모전",
@@ -2472,17 +2301,8 @@
       "first_seen": "2026-11-09",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "362574",
-        "title": "대전지역 대학생과 함께하는 시민체감 교통 아이디어 공모전",
-        "url": "https://linkareer.com/activity/362574",
-        "host": "대전교통공사",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:362575": {
       "title": "제3회 퇴근길 나도 작가",
@@ -2724,17 +2544,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363168",
-        "title": "제57회 대원 수퍼만화 대상",
-        "url": "https://linkareer.com/activity/363168",
-        "host": "대원씨아이(주)",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363169": {
       "title": "시안장학회 2027년 장학생 모집 공고",
@@ -2769,17 +2583,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363177",
-        "title": "2026 (사)한국화훼자조금협의회 30초 AI 영상 공모전",
-        "url": "https://linkareer.com/activity/363177",
-        "host": "(사)한국화훼자조금협의회",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363178": {
       "title": "2026년 제6회 진료정보교류 사업 우수사례 공모전",
@@ -2797,17 +2605,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363180",
-        "title": "고령군 소식지 네이밍 공모",
-        "url": "https://linkareer.com/activity/363180",
-        "host": "고령군",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363183": {
       "title": "2026 석수본페스타 사진공모전",
@@ -2872,17 +2674,8 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363266",
-        "title": "2026 회기랑길 숏폼 어워즈",
-        "url": "https://linkareer.com/activity/363266",
-        "host": "서울신용보증재단 동대문종합지원센터",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:363298": {
       "title": "[안성시] 2026 안성여행 스마트폰 사진 공모전",
@@ -3002,17 +2795,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363389",
-        "title": "2026 다짐공모전 (뮤지컬 페치카 장부가, 출정가 등 독립군가 부르기 UCC영상공모전)",
-        "url": "https://linkareer.com/activity/363389",
-        "host": "K문화독립군",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363438": {
       "title": "[이벤트] VLLO 인스타 팔로우하고 프리미엄 1개월권 받아볼텨?!",
@@ -3020,17 +2807,8 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363438",
-        "title": "[이벤트] VLLO 인스타 팔로우하고 프리미엄 1개월권 받아볼텨?!",
-        "url": "https://linkareer.com/activity/363438",
-        "host": "인투인미디어",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:363444": {
       "title": "2026 인천 창의X디자인 위크",
@@ -3065,17 +2843,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363478",
-        "title": "2026「김천시 삼색이수자율상권 유튜브 공모전」",
-        "url": "https://linkareer.com/activity/363478",
-        "host": "삼색이수자율상권상인 협동조합",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363609": {
       "title": "2027년 제14회 LS ELECTRIC배 전국수중사진공모전",
@@ -3111,17 +2883,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363617",
-        "title": "[구로구] G구로수호대 기후행동 실천수기 공모전",
-        "url": "https://linkareer.com/activity/363617",
-        "host": "구로구",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363634": {
       "title": "[현대경제신문] 2027 현대경제신문 신춘문예 공모",
@@ -3129,17 +2895,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363634",
-        "title": "[현대경제신문] 2027 현대경제신문 신춘문예 공모",
-        "url": "https://linkareer.com/activity/363634",
-        "host": "현대경제신문",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363649": {
       "title": "제2회 저상버스 인식개선 사진·AI 이미지 공모전",
@@ -3195,17 +2955,8 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363721",
-        "title": "[이벤트] 롤잉(RoleEng) 인스타 팔로우하고 1개월 구독권 받아가자!!",
-        "url": "https://linkareer.com/activity/363721",
-        "host": "인투인미디어",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:363758": {
       "title": "2027 아티스타트 참여 작가 모집",
@@ -3231,17 +2982,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363760",
-        "title": "2026 귀뚜라미 AI 숏폼 영상 챌린지",
-        "url": "https://linkareer.com/activity/363760",
-        "host": "귀뚜라미 보일러",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363762": {
       "title": "2027년 목포KR갤러리 전시 작가 대관 공고",
@@ -3339,17 +3084,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363773",
-        "title": "제18회 3·15 청소년 영상제 UCC공모전",
-        "url": "https://linkareer.com/activity/363773",
-        "host": "(사)3·15의거기념사업회",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363775": {
       "title": "2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지",
@@ -3375,17 +3114,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363776",
-        "title": "신월곡1구역 상업시설&공동주택 네이밍 공모전",
-        "url": "https://linkareer.com/activity/363776",
-        "host": "신월곡1구역도시환경정비사업조합",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363777": {
       "title": "제 20회 백석 글판 공모전",
@@ -3423,17 +3156,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363787",
-        "title": "[공모전 TALK] AI 숏폼으로 상금 도전! 귀뚜라미 챌린지",
-        "url": "https://linkareer.com/activity/363787",
-        "host": "귀뚜라미",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363844": {
       "title": "2026 청계천의 빛 ‘빛나는 나의 꿈’ 메시지 공모 이벤트",
@@ -3468,17 +3195,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "363896",
-        "title": "2026년 개인정보 보호 숏폼 콘텐츠 공모전",
-        "url": "https://linkareer.com/activity/363896",
-        "host": "개인정보보호위원회",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:363898": {
       "title": "포항시 지역사회 문제 해결을 위한 AI 솔루션 아이디어 경진대회",
@@ -3549,17 +3270,8 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364040",
-        "title": "쉽고 바른 정보통신기술(ICT) 공공언어 웹툰 공모전",
-        "url": "https://linkareer.com/activity/364040",
-        "host": "문화체육관광부 / 동아대학교 국어문화원·정보통신정책연구원",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:364057": {
       "title": "「2026년 벤처브릿지 오픈이노베이션」",
@@ -3603,17 +3315,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364102",
-        "title": "[대전] 글로벌 스타트업 브릿지 2026 - 한국인 학생 × 외국인 유학생 공동창업 데모데이 참가팀 모집",
-        "url": "https://linkareer.com/activity/364102",
-        "host": "주식회사 비욘드랩",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:364142": {
       "title": "청년 영상 공모전 <다시, 삼청장> (Voice of Samcheongjang 2026)",
@@ -3753,17 +3459,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364359",
-        "title": "2026년 산림복지 국민제안 공모전",
-        "url": "https://linkareer.com/activity/364359",
-        "host": "한국산림복지진흥원",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:364376": {
       "title": "농민신문 제31회 신춘문예 작품 공모",
@@ -3783,17 +3483,8 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364378",
-        "title": "저상 좌석버스 네이밍·아이콘 공모전",
-        "url": "https://linkareer.com/activity/364378",
-        "host": "(사)한국지체장애인협회",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:364379": {
       "title": "2026 은평구 청소년 환경숏폼 공모전",
@@ -3882,17 +3573,8 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364388",
-        "title": "2026년 11월 KESEL 이퓨쳐 DISCOVERY 영어말하기대회",
-        "url": "https://linkareer.com/activity/364388",
-        "host": "한국영어말하기평가연구소 KESEL",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:364389": {
       "title": "제5회 충남전국대학영화제",
@@ -3900,17 +3582,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364389",
-        "title": "제5회 충남전국대학영화제",
-        "url": "https://linkareer.com/activity/364389",
-        "host": "사단법인 한국영화인협회 충남지회",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:364390": {
       "title": "2026년 제2회 구리시 정책제안 공모전",
@@ -3948,17 +3624,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364396",
-        "title": "[EVNET] 코코볼 삼행시 - 코코아빛 포도, ‘코코볼’을 아시나요?",
-        "url": "https://linkareer.com/activity/364396",
-        "host": "한국포도협회",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:364398": {
       "title": "하비코 챌린지 휘핑크림 레시피 콘테스트 이벤트",
@@ -3966,17 +3636,11 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364398",
-        "title": "하비코 챌린지 휘핑크림 레시피 콘테스트 이벤트",
-        "url": "https://linkareer.com/activity/364398",
-        "host": "하비코 챌린지 휘핑크림",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:364442": {
       "title": "2026 어린이공감예술공모전 <산타에게 보내는 마음>",
@@ -4011,17 +3675,11 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364582",
-        "title": "K-로컬 맛집 여행, 1330에 문의해 보세요! (~11/30)",
-        "url": "https://linkareer.com/activity/364582",
-        "host": "(주)비켄",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:364593": {
       "title": "[부천도시공사] 2026 ESG 아이디어 공모전",
@@ -4029,17 +3687,11 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364593",
-        "title": "[부천도시공사] 2026 ESG 아이디어 공모전",
-        "url": "https://linkareer.com/activity/364593",
-        "host": "부천도시공사",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:364594": {
       "title": "2027 MOBIS Robotics Challenge 현대모비스 로보틱스 경진대회",
@@ -4197,17 +3849,8 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "364763",
-        "title": "듀라텍스 몽그리귀마개 AI 사진, 영상 공모전",
-        "url": "https://linkareer.com/activity/364763",
-        "host": "비타그램",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:364804": {
       "title": "인천서해구시설관리공단 제19회 고객 공모전",
@@ -4392,17 +4035,11 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "365074",
-        "title": "이것도 수산물 검역대상?! 검역대상 수산물 대국민 홍보 콘텐츠 공모전",
-        "url": "https://linkareer.com/activity/365074",
-        "host": "해양수산부 국립수산물품질관리원",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:365091": {
       "title": "2027 창작지원 전시작가 공모",
@@ -4601,9 +4238,13 @@
       "host": "강원연구개발지원단",
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-30",
-      "it": false,
+      "it": true,
       "status": "pending",
       "issue": null,
+      "moved": true,
+      "sent_in": [
+        "non-it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "365425",
@@ -4638,17 +4279,11 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "365465",
-        "title": "국가유산 겨울 계절배너 '사진·글귀' 공모전",
-        "url": "https://linkareer.com/activity/365465",
-        "host": "국가유산청, 국가유산진흥원",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:365468": {
       "title": "2026년 음성군 블로그 공모전 「음·성」",
@@ -4728,17 +4363,11 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "365516",
-        "title": "울산중구 고향사랑기부제 기금사업 아이디어 공모",
-        "url": "https://linkareer.com/activity/365516",
-        "host": "울산중구",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:365517": {
       "title": "2026 위드어스엔터테인먼트 GIRL GROUP PROJECT 오디션",
@@ -4800,17 +4429,11 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "365520",
-        "title": "2026 하반기 군산시 청년정책 참여 후기 공모",
-        "url": "https://linkareer.com/activity/365520",
-        "host": "군산시",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:365521": {
       "title": "[국립아시아문화전당재단] 2027 국립아시아문화전당재단 미디어아트 협력 전시 기관 공모",
@@ -5153,17 +4776,8 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "366085",
-        "title": "2027년 서울장애예술창작센터 17기 입주작가 정기공모",
-        "url": "https://linkareer.com/activity/366085",
-        "host": "서울문화재단",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:366086": {
       "title": "2026 원씬(One-Scene) 루키 페스티벌",
@@ -5261,17 +4875,8 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-29",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "366097",
-        "title": "창작뮤지컬 골든마스크 2027 [주조연 및 앙상블 공개 오디션] ​",
-        "url": "https://linkareer.com/activity/366097",
-        "host": "로아컴퍼니",
-        "apply_end": "2026-11-29",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:366098": {
       "title": "제5회 전국청년가요제",
@@ -5537,17 +5142,8 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "366458",
-        "title": "흥얼 Lift You High 7일 챌린지",
-        "url": "https://linkareer.com/activity/366458",
-        "host": "순비스튜디오",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:366460": {
       "title": "'도민의 목소리로 함께 만드는 전북교육' 정책 제안 공모",
@@ -5555,17 +5151,11 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "366460",
-        "title": "'도민의 목소리로 함께 만드는 전북교육' 정책 제안 공모",
-        "url": "https://linkareer.com/activity/366460",
-        "host": "전북특별자치도교육청",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:366462": {
       "title": "2026-27 시즌 SALA KOREA 국제무용콩쿠르 온라인 경연",
@@ -5573,17 +5163,11 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-11-30",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "366462",
-        "title": "2026-27 시즌 SALA KOREA 국제무용콩쿠르 온라인 경연",
-        "url": "https://linkareer.com/activity/366462",
-        "host": "SALA International Art Competition Organizing Committee",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 6,
+      "sent_in": [
+        "non-it"
+      ]
     },
     "linkareer:366467": {
       "title": "2026년 건전한 낚시문화 콘텐츠 공모전",
@@ -7219,19 +6803,8 @@
       "first_seen": "2026-11-02",
       "apply_end": "2026-11-28",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "111949",
-        "title": "제2회 잠실 미디어아트 공모전",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=111949",
-        "host": "서울시설공단",
-        "apply_end": "2026-11-28",
-        "categories": [
-          "영상/UCC/사진"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:111953": {
       "title": "제 19기 기상청 국민정책기자단 모집",
@@ -7387,19 +6960,8 @@
       "first_seen": "2026-11-02",
       "apply_end": "2026-11-28",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112042",
-        "title": "2027 레드불 대학생 마케터 모집",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112042",
-        "host": "레드불 코리아 유한회사",
-        "apply_end": "2026-11-28",
-        "categories": [
-          "광고/마케팅"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112044": {
       "title": "이번 11월 부여 어때 숏폼 공모전",
@@ -7966,19 +7528,8 @@
       "first_seen": "2026-11-16",
       "apply_end": "2026-11-28",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112292",
-        "title": "영동군청소년상담복지센터 2026년 제 12회 UCC공모전",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112292",
-        "host": "영동군청소년상담복지센터",
-        "apply_end": "2026-11-28",
-        "categories": [
-          "영상/UCC/사진"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112294": {
       "title": "2026 서울관광 프롬프톤",
@@ -8181,19 +7732,8 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-28",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112337",
-        "title": "2026년 ESG경영·경영혁신 시민 아이디어 공모전",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112337",
-        "host": "화성도시공사",
-        "apply_end": "2026-11-28",
-        "categories": [
-          "기획/아이디어"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112339": {
       "title": "KMLACOP 2026",
@@ -8210,19 +7750,8 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-28",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112341",
-        "title": "한전KPS 정보보안·개인정보보호 대국민 표어 공모전",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112341",
-        "host": "한전KPS",
-        "apply_end": "2026-11-28",
-        "categories": [
-          "네이밍/슬로건"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112355": {
       "title": "재능공유프로젝트 꼼지락 6기 모집",
@@ -8303,19 +7832,8 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-28",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112388",
-        "title": "2026년 경기도 사회연대경제 청년 일경험 시범사업 참여청년 모집",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112388",
-        "host": "경기도사회적경제원",
-        "apply_end": "2026-11-28",
-        "categories": [
-          "취업/창업"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112398": {
       "title": "(4주) 신춘문예 작가님에게 글쓰기를 배워보세요! 참여자 모집 중",
@@ -8544,19 +8062,8 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-28",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112444",
-        "title": "2026 제8회 우리서울 이야기 공모",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112444",
-        "host": "사단법인 문학의 집·서울",
-        "apply_end": "2026-11-28",
-        "categories": [
-          "문학/글/시나리오"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112447": {
       "title": "2026 제5회 충남 전국대학생 영화제 작품 공모",
@@ -8809,19 +8316,8 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-01",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112514",
-        "title": "2026년 부산광역시남자단기청소년쉼터 도전자립지원사업 멘토링 자원봉사자 모집(추가 모집)",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112514",
-        "host": "부산광역시남자단기청소년쉼터",
-        "apply_end": "2026-12-01",
-        "categories": [
-          "봉사활동"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112517": {
       "title": "한전KPS 대국민 교육기부 프로그램 아이디어 공모",
@@ -8849,19 +8345,8 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-03",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112520",
-        "title": "KOICA 프로젝트 봉사단 10기 모집",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112520",
-        "host": "KOICA (한국국제협력단)",
-        "apply_end": "2026-12-03",
-        "categories": [
-          "봉사활동"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112523": {
       "title": "2027 협성장학생 선발",
@@ -8889,19 +8374,8 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-08",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112524",
-        "title": "[유유제약] 유판씨 대학생 서포터즈 1기 모집",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112524",
-        "host": "주식회사 유유제약",
-        "apply_end": "2026-12-08",
-        "categories": [
-          "대외활동/서포터즈"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112542": {
       "title": "2027년도 제8회 미니픽션 신인상 공모",
@@ -8929,19 +8403,8 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-14",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112543",
-        "title": "2027 경상북도 SNS 서포터즈 모집",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112543",
-        "host": "경상북도청",
-        "apply_end": "2026-12-14",
-        "categories": [
-          "대외활동/서포터즈"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112546": {
       "title": "글로벌지식협력단지 13기 전시해설 도슨트 모집",
@@ -9089,19 +8552,8 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-14",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112566",
-        "title": "[데이즈온] 건강·뷰티 서포터즈 1기 모집",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112566",
-        "host": "데이즈온(주)",
-        "apply_end": "2026-12-14",
-        "categories": [
-          "대외활동/서포터즈"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112571": {
       "title": "2027년 용인시처인장애인복지관 홍보서포터즈 7기 모집",
@@ -9109,19 +8561,8 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-26",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112571",
-        "title": "2027년 용인시처인장애인복지관 홍보서포터즈 7기 모집",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112571",
-        "host": "용인시처인장애인복지관",
-        "apply_end": "2026-12-26",
-        "categories": [
-          "대외활동/서포터즈"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112580": {
       "title": "2027년 제10기 포천시 SNS 서포터즈 모집",
@@ -9129,19 +8570,8 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-11",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112580",
-        "title": "2027년 제10기 포천시 SNS 서포터즈 모집",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112580",
-        "host": "포천시청",
-        "apply_end": "2026-12-11",
-        "categories": [
-          "대외활동/서포터즈"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112583": {
       "title": "[UNIQLO] GLOBAL MANAGEMENT PROGRAM 2027",
@@ -9249,19 +8679,8 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-19",
       "it": false,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112618",
-        "title": "대한토목학회 이음기자단 2기 모집 (토목 계열 · 미디어, 영상 계열)",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112618",
-        "host": "(사)대한토목학회",
-        "apply_end": "2026-12-19",
-        "categories": [
-          "문학/글/시나리오"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     }
   }
 }
