@@ -5351,17 +5351,11 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-07",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "366175",
-        "title": "2026 서울 야간경제 활성화 해커톤 (Dopamine Seoul 24)",
-        "url": "https://linkareer.com/activity/366175",
-        "host": "(주)인공지능팩토리",
-        "apply_end": "2026-12-07",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 7,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:366231": {
       "title": "2027 레벨업 공모전",
@@ -5405,17 +5399,11 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-11",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "366278",
-        "title": "AI학과 2026『일상의 편리를 위한 AI서비스개발 공모전』",
-        "url": "https://linkareer.com/activity/366278",
-        "host": "세종사이버대학교 AI학과",
-        "apply_end": "2026-12-11",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 7,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:366316": {
       "title": "'울산항 해상 벙커링 솔루션' 아이디어 공모전 개최",
@@ -5674,9 +5662,10 @@
       "host": "성균관대",
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-13",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
+      "moved": true,
       "listing": {
         "source": "linkareer",
         "id": "366610",
@@ -5710,10 +5699,13 @@
       "host": "공자아카데미㈜ / 서울공자아카데미",
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-16",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "366665",
@@ -5784,17 +5776,11 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-06",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "366888",
-        "title": "[한전KPS] AI 활용 전력설비 정비 및 안전지원 서비스 아이디어 공모전",
-        "url": "https://linkareer.com/activity/366888",
-        "host": "한전KPS",
-        "apply_end": "2026-12-06",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 7,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:366898": {
       "title": "Post 수출 1조 달러 청년 아이디어 공모전",
@@ -5819,9 +5805,10 @@
       "host": "상지대학교 앵커사업단",
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-07",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
+      "moved": true,
       "listing": {
         "source": "linkareer",
         "id": "366908",
@@ -5855,10 +5842,13 @@
       "host": "대구광역시 남구청, 계명대학교 창업지원단",
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-09",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "367037",
@@ -5874,10 +5864,13 @@
       "host": "삼색이수상권상인 협동조합",
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-08",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "367083",
@@ -5894,17 +5887,11 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-10",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "367085",
-        "title": "AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전",
-        "url": "https://linkareer.com/activity/367085",
-        "host": "국토안전관리원",
-        "apply_end": "2026-12-10",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 7,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:367086": {
       "title": "2026 제5회 대국민 K-water AI 경진대회",
@@ -5912,17 +5899,11 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-06",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "367086",
-        "title": "2026 제5회 대국민 K-water AI 경진대회",
-        "url": "https://linkareer.com/activity/367086",
-        "host": "한국수자원공사",
-        "apply_end": "2026-12-06",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 7,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:367088": {
       "title": "2027 K-디카시저널 디카시 신춘문예",
@@ -6271,10 +6252,13 @@
       "host": "스터닝",
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-04",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "367359",
@@ -6398,10 +6382,13 @@
       "host": "포스텍 산업경영공학과",
       "first_seen": "2026-11-30",
       "apply_end": "2026-11-30",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "367499",
@@ -6436,17 +6423,11 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-11",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "367521",
-        "title": "「2026 비 마이 에이전트(Be My Agent) 공모전」",
-        "url": "https://linkareer.com/activity/367521",
-        "host": "(주)인공지능팩토리",
-        "apply_end": "2026-12-11",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 7,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:367526": {
       "title": "제6회 WONDERCHILD 창의발명대회",
@@ -6471,9 +6452,10 @@
       "host": "#TeamGemini",
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-02",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
+      "moved": true,
       "listing": {
         "source": "linkareer",
         "id": "367535",
@@ -6706,17 +6688,11 @@
       "first_seen": "2026-11-30",
       "apply_end": "2026-12-05",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "367661",
-        "title": "YAPP × 구름 2026 얍커톤",
-        "url": "https://linkareer.com/activity/367661",
-        "host": "YAPP",
-        "apply_end": "2026-12-05",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 7,
+      "sent_in": [
+        "it"
+      ]
     },
     "wevity:109516": {
       "title": "2026 디자인 크리에이션 챌린지(DCC) 3D프린팅 제품디자인 공모전",
