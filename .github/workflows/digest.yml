@@ -5,7 +5,7 @@ name: weekly-digest
 # 상태 파일은 artifact로 다음 job에 넘긴다 (dry-run에서도 분류 결과를 이어받기 위해).
 on:
   schedule:
-    - cron: "47 20 * * 0" # 월요일 05:47 KST (UTC 일요일 20:47, 정각 회피)
+    - cron: "12 15 * * 0" # 월요일 00:12 KST (UTC 일요일 15:12, 정각 회피)
   workflow_dispatch:
     inputs:
       dry_run:
