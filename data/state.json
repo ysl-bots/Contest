@@ -4239,21 +4239,12 @@
       "first_seen": "2026-11-23",
       "apply_end": "2026-11-30",
       "it": true,
-      "status": "pending",
+      "status": "skipped",
       "issue": null,
       "moved": true,
       "sent_in": [
         "non-it"
-      ],
-      "listing": {
-        "source": "linkareer",
-        "id": "365425",
-        "title": "[강원연구개발지원단] 2026 강원 차세대 과학전문가상 공모전",
-        "url": "https://linkareer.com/activity/365425",
-        "host": "강원연구개발지원단",
-        "apply_end": "2026-11-30",
-        "categories": []
-      }
+      ]
     },
     "linkareer:365431": {
       "title": "[종근당] 깨노니 CM송 가요제",
@@ -6392,17 +6383,11 @@
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-13",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "367844",
-        "title": "[짓다 해커톤] NEXT GEUMSAN 중부대 AI 해커톤 12/15~16",
-        "url": "https://linkareer.com/activity/367844",
-        "host": "팀모노리스",
-        "apply_end": "2026-12-13",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:367864": {
       "title": "상상초월 무비대작전! · 제1회 RAYPLE AI 콘텐츠 공모전",
@@ -6590,17 +6575,11 @@
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-14",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "368053",
-        "title": "[서울대학교] 소형 자율드론 미션 챌린지 참가팀 모집 공고",
-        "url": "https://linkareer.com/activity/368053",
-        "host": "서울대학교 ANCHOR 사업단",
-        "apply_end": "2026-12-14",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:368058": {
       "title": "[매일경제] 매경 AladdinX AI 창업경진대회 (총 상금 1,700만원)",
@@ -6608,17 +6587,11 @@
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-20",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "368058",
-        "title": "[매일경제] 매경 AladdinX AI 창업경진대회 (총 상금 1,700만원)",
-        "url": "https://linkareer.com/activity/368058",
-        "host": "주식회사 고투엑스코리아",
-        "apply_end": "2026-12-20",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:368068": {
       "title": "관광인 만족도조사 이벤트",
@@ -6806,17 +6779,11 @@
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-14",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "368351",
-        "title": "[충주] FLIP 48 충주: 48시간 지역 문제해결 해커톤 참가자 모집 (대상 200만원, ~12/14)",
-        "url": "https://linkareer.com/activity/368351",
-        "host": "뉴키즈인베스트먼트",
-        "apply_end": "2026-12-14",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:368355": {
       "title": "국민추천제 개편 누리집 탐정단 모집",
@@ -6842,17 +6809,11 @@
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-14",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "368357",
-        "title": "제1회 선봄 AI 박람회 - AI로 만든 서비스 부업 상품 공모전",
-        "url": "https://linkareer.com/activity/368357",
-        "host": "선봄(SEONBOM)",
-        "apply_end": "2026-12-14",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:368364": {
       "title": "우리가 쓰는 국민추천제 첫 문장! - 국민추천제 홍보 문구 공모",
@@ -6896,17 +6857,11 @@
       "first_seen": "2026-12-07",
       "apply_end": "2027-01-04",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "368430",
-        "title": "[데이콘] 월간 해커톤: HUMAN IN THE LOOP(~01/04)",
-        "url": "https://linkareer.com/activity/368430",
-        "host": "데이콘 주식회사",
-        "apply_end": "2027-01-04",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:368436": {
       "title": "[한국관광공사] 관광인 사이트 리뉴얼 오픈 기념 이벤트",
@@ -6931,10 +6886,13 @@
       "host": "(주)트루석세스헬스앤메디컬",
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-20",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "368456",
@@ -6950,10 +6908,13 @@
       "host": "AI게임·아트페스타 조직위원회",
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-13",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "368498",
@@ -7185,10 +7146,13 @@
       "host": "디지틀조선",
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-14",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "368742",
@@ -7241,17 +7205,11 @@
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-12",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "368794",
-        "title": "[HACK:ON] AI 게임 해커톤 2026, 로블록스·마인크래프트로 우리 동네 축제 만들기",
-        "url": "https://linkareer.com/activity/368794",
-        "host": "해커온",
-        "apply_end": "2026-12-12",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:368829": {
       "title": "[세븐일레븐] 사진공모전 '너의 곁에 세븐일레븐'",
@@ -7295,17 +7253,8 @@
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-08",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "368833",
-        "title": "[조달청] 2026년 3차 혁신제품 스카우터 데모데이 국민평가단(대면) 모집",
-        "url": "https://linkareer.com/activity/368833",
-        "host": "조달청",
-        "apply_end": "2026-12-08",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:368834": {
       "title": "2027년 부동산경매 낙찰가 맞추기 전국경연대회",
@@ -7438,10 +7387,13 @@
       "host": "사립학교교직원연금공단",
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-09",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "369046",
@@ -7548,17 +7500,11 @@
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-21",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "369171",
-        "title": "2026 LangChain Personal Agent Hackathon",
-        "url": "https://linkareer.com/activity/369171",
-        "host": "(주)인공지능팩토리",
-        "apply_end": "2026-12-21",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:369186": {
       "title": "제3회 더블하트 백일장 공모전",
@@ -7601,10 +7547,13 @@
       "host": "경상북도",
       "first_seen": "2026-12-07",
       "apply_end": "2026-12-13",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "369259",
@@ -7620,10 +7569,13 @@
       "host": "Zentryx",
       "first_seen": "2026-12-07",
       "apply_end": "2027-01-02",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "369260",
@@ -10458,10 +10410,11 @@
       "title": "2026 KSDC DB 활용 사례 공모전",
       "host": "한국사회과학데이터센터",
       "first_seen": "2026-12-07",
-      "apply_end": "2027-01-01",
-      "it": true,
+      "apply_end": "2026-12-31",
+      "it": false,
       "status": "pending",
       "issue": null,
+      "moved": true,
       "listing": {
         "source": "wevity",
         "id": "112664",
@@ -10478,11 +10431,14 @@
       "title": "AI게임·아트 페스타 2026 WINTER 대학생 디지털아트 공모전 with NC AI",
       "host": "AI게임·아트 페스타 조직위원회",
       "first_seen": "2026-12-07",
-      "apply_end": "2026-12-14",
-      "it": true,
+      "apply_end": "2026-12-13",
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "wevity",
         "id": "112675",
@@ -10624,41 +10580,25 @@
       "title": "2027 서울대 ANCHOR 소형 자율드론 미션 챌린지",
       "host": "서울대학교 앵커사업단",
       "first_seen": "2026-12-07",
-      "apply_end": "2026-12-15",
+      "apply_end": "2026-12-14",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112695",
-        "title": "2027 서울대 ANCHOR 소형 자율드론 미션 챌린지",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112695",
-        "host": "서울대학교 앵커사업단",
-        "apply_end": "2026-12-15",
-        "categories": [
-          "기타"
-        ]
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "wevity:112696": {
       "title": "CUBE 2027(CUrieus Biosimulation Exercise) AI 신약 설계 공모전",
       "host": "커넥츠",
       "first_seen": "2026-12-07",
-      "apply_end": "2027-01-01",
+      "apply_end": "2026-12-31",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112696",
-        "title": "CUBE 2027(CUrieus Biosimulation Exercise) AI 신약 설계 공모전",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112696",
-        "host": "커넥츠",
-        "apply_end": "2027-01-01",
-        "categories": [
-          "기타"
-        ]
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "wevity:112698": {
       "title": "[gling] 크리스마스 시나리오 공모전",
@@ -10704,21 +10644,13 @@
       "title": "[대전] NEXT GEUMSAN 중부대학교 AI 해커톤 창업 디자인 경진대회",
       "host": "중부대학교 도농복합경제지원센터",
       "first_seen": "2026-12-07",
-      "apply_end": "2026-12-14",
+      "apply_end": "2026-12-13",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112705",
-        "title": "[대전] NEXT GEUMSAN 중부대학교 AI 해커톤 창업 디자인 경진대회",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112705",
-        "host": "중부대학교 도농복합경제지원센터",
-        "apply_end": "2026-12-14",
-        "categories": [
-          "취업/창업"
-        ]
-      }
+      "status": "sent",
+      "issue": 8,
+      "sent_in": [
+        "it"
+      ]
     },
     "wevity:112706": {
       "title": "2026 한전KPS 환경사랑 실천 공모전",
@@ -10744,11 +10676,14 @@
       "title": "2026 KRIHS 인터랙티브 리포트 데이터 스토리 챌린지",
       "host": "국토연구원",
       "first_seen": "2026-12-07",
-      "apply_end": "2026-12-12",
-      "it": true,
+      "apply_end": "2026-12-11",
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "wevity",
         "id": "112708",
