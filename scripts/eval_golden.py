@@ -1,6 +1,6 @@
 """정답 JSON과 VLM 추출 결과를 필드별로 비교한다. 실제 네트워크·API를 쓰므로 CI에서는 돌리지 않는다.
 
-사용: OPENROUTER_API_KEY=... python scripts/eval_golden.py [tests/golden]
+사용: ANTHROPIC_API_KEY=... python scripts/eval_golden.py [tests/golden]  (또는 `ant auth login` 후 ANTHROPIC_PROFILE 지정)
 정답 파일 형식: {"source": "wevity", "id": "111768", "url": "...", "title": "...", "expected": {필드: 값}}
 """
 

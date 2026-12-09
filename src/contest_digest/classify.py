@@ -1,7 +1,7 @@
 """classify 단계: 전체 공모전 중 IT·데이터·AI 주제만 고른다.
 
-1차: TypeSafe Jev(결정 모델, OpenRouter Decisions API)에 건별로 yes/no(noul) 질문을 던져 확률을 받는다.
-2차: 확률이 애매한 구간이거나 Jev 호출이 실패한 건만 저가 LLM에 배치로 다시 묻는다.
+1차: 결정 모델(Claude Haiku, effort low)이 목록을 배치로 받아 건별로 it / non_it / unsure를 정한다.
+2차: 1차가 unsure로 두었거나 호출이 실패한 건만 LLM(effort medium)에 배치로 다시 묻는다.
 3차: 그래도 답이 없으면 키워드 규칙.
 IT 기술과 다른 분야(금융·경영·디자인 등) 지식이 함께 핵심인 융합·애매한 건은 both로 두어 두 트랙 모두에 보낸다.
 목록 메타데이터(제목·주최·분야)만 쓰므로 상세 페이지·포스터 요청 전에 걸러진다.
@@ -13,26 +13,34 @@ import json
 import logging
 from dataclasses import dataclass
 
-import requests
-
 from .config import Settings
 from .filters import is_it_related, is_mixed_related
-from .llm import ModelCaps, chat_json
+from .llm import call_json, make_client
 from .models import Listing
 
 log = logging.getLogger(__name__)
 
 IT_CRITERIA = {
-    "instructions": "이 공모전의 주제가 IT·데이터·AI 분야인가? (참가자가 기술을 구현·분석·기획하는 것이 핵심인가)",
     "true": "AI/ML, AX(AI 전환), 데이터 분석, SW·앱·웹 개발, 해커톤, 보안, 디지털 서비스 기획처럼 기술이 공모의 핵심이다.",
     "false": "슬로건, 영상·사진, 디자인, 문학, 마케팅, 일반 창업처럼 기술이 핵심이 아니거나 AI 도구를 써서 창작물만 만드는 공모다.",
 }
 
 MIXED_CRITERIA = {
-    "instructions": "이 공모전은 IT 기술과 다른 전문 분야가 융합되어, 컴퓨터공학 전공자만으로는 하기 어려운가?",
     "true": "AI·데이터를 도구로 쓰지만 금융·재무설계·경영·마케팅·디자인·정책 같은 비IT 전문 지식이나 산출물(보고서·기획서·작품)이 평가의 핵심이다. 예: AI 활용 재무설계 콘테스트.",
     "false": "기술 구현·분석이 핵심이고 다른 분야는 주제·소재일 뿐이다(예: 관광 서비스 해커톤), 또는 기술과 무관하다.",
 }
+
+DECIDE_PROMPT = f"""다음 공모전 목록의 각 항목이 IT·데이터·AI 분야인지 빠르게 판정하세요.
+참가자가 기술을 구현·분석·기획하는 것이 핵심인지가 기준입니다.
+
+decision="it": {IT_CRITERIA["true"]}
+decision="non_it": {IT_CRITERIA["false"]}
+decision="unsure": 제목·분야 태그·주최만으로는 판단하기 어렵다. 확신이 없으면 추측하지 말고 unsure로 두세요.
+
+mixed=true: {MIXED_CRITERIA["true"]}
+mixed=false: {MIXED_CRITERIA["false"]}
+
+모든 key에 대해 결과를 하나씩 반환하세요. reason은 15자 이내."""
 
 PROMPT = f"""다음 공모전 목록에서 각 항목이 IT·데이터·AI 분야인지 판정하세요.
 
@@ -45,10 +53,9 @@ mixed=false: {MIXED_CRITERIA["false"]}
 
 모든 key에 대해 결과를 하나씩 반환하세요. reason은 15자 이내."""
 
-SCHEMA = {
-    "name": "classification",
-    "strict": True,
-    "schema": {
+
+def _results_schema(item_props: dict) -> dict:
+    return {
         "type": "object",
         "additionalProperties": False,
         "required": ["results"],
@@ -58,22 +65,24 @@ SCHEMA = {
                 "items": {
                     "type": "object",
                     "additionalProperties": False,
-                    "required": ["key", "is_it", "mixed", "reason"],
-                    "properties": {"key": {"type": "string"}, "is_it": {"type": "boolean"},
-                                   "mixed": {"type": "boolean"}, "reason": {"type": "string"}},
+                    "required": ["key", *item_props, "reason"],
+                    "properties": {"key": {"type": "string"}, **item_props, "reason": {"type": "string"}},
                 },
             }
         },
-    },
-}
+    }
+
+
+DECIDE_SCHEMA = _results_schema({"decision": {"type": "string", "enum": ["it", "non_it", "unsure"]},
+                                 "mixed": {"type": "boolean"}})
+SCHEMA = _results_schema({"is_it": {"type": "boolean"}, "mixed": {"type": "boolean"}})
 
 
 @dataclass
 class Verdict:
     is_it: bool
     reason: str
-    by: str  # 판정한 모델 ID 또는 "keyword"
-    score: float | None = None  # Jev가 준 IT일 확률
+    by: str  # 판정한 "모델@effort" 또는 "keyword"
     both: bool = False  # 융합·애매: IT·Non-IT 두 트랙 모두에 발송
 
 
@@ -81,91 +90,61 @@ def _state(it: Listing) -> dict:
     return {"title": it.title, "host": it.host, "categories": it.categories}
 
 
-class JevDecider:
-    """OpenRouter Decisions API 클라이언트 (chat/completions와 다른 엔드포인트)."""
-
-    def __init__(self, settings: Settings, session=None):
-        root = settings.openrouter_base_url.rstrip("/").removesuffix("/api/v1")
-        self.url = f"{root}/api/alpha/decisions"
-        self.model = settings.classifier_model
-        self.key = settings.openrouter_api_key
-        self.session = session or requests.Session()
-        self.cost = 0.0
-
-    def decide(self, listing: Listing) -> tuple[float, float]:
-        """(IT일 확률, 융합 공모전일 확률)."""
-        resp = self.session.post(
-            self.url,
-            headers={"Authorization": f"Bearer {self.key}"},
-            json={
-                "model": self.model,
-                "state": _state(listing),
-                "questions": {name: {
-                    "type": "noul",
-                    "instructions": c["instructions"],
-                    "criteria": {"true": c["true"], "false": c["false"]},
-                } for name, c in (("is_it", IT_CRITERIA), ("mixed", MIXED_CRITERIA))},
-            },
-            timeout=30,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-        self.cost += float(data.get("usage", {}).get("cost") or 0)
-        answers = data["answers"]
-        return float(answers["is_it"]["noul"]), float(answers.get("mixed", {}).get("noul") or 0)
+def _ask(client, model: str, effort: str, prompt: str, schema: dict, batch: list[Listing]) -> dict[str, dict]:
+    rows = [{"key": it.key, **_state(it)} for it in batch]
+    content = [{"type": "text", "text": f"{prompt}\n\n[목록]\n{json.dumps(rows, ensure_ascii=False)}"}]
+    keys = {it.key for it in batch}
+    data = call_json(client, model, effort, content, schema)
+    return {r["key"]: r for r in data.get("results", []) if r.get("key") in keys}
 
 
 class Classifier:
-    def __init__(self, settings: Settings, client=None, caps: ModelCaps | None = None, decider=None):
+    def __init__(self, settings: Settings, client=None):
         self.settings = settings
-        if client is None:
-            from openai import OpenAI
+        self.client = client if client is not None else make_client()
 
-            client = OpenAI(api_key=settings.openrouter_api_key, base_url=settings.openrouter_base_url)
-        self.client = client
-        self.caps = caps or ModelCaps(settings.openrouter_base_url)
-        self.decider = decider or JevDecider(settings)
+    def _batches(self, listings: list[Listing]):
+        size = self.settings.classify_batch
+        for i in range(0, len(listings), size):
+            yield listings[i:i + size]
 
     def _decide(self, listings: list[Listing]) -> tuple[dict[str, Verdict], list[Listing]]:
-        """Jev 1차 판정. 확신 구간 밖(애매)이거나 실패한 건은 두 번째 값으로 돌려준다.
+        """1차 판정. unsure거나 답이 없거나 호출이 실패한 건은 두 번째 값으로 돌려준다.
 
-        IT 쪽이고 융합 확률이 높으면 both. 비IT로 확신해도 융합 확률이 높으면 2차 판정에 넘긴다.
+        IT면 mixed에 따라 both. 비IT여도 융합 가능성이 있으면 2차 판정에 넘긴다.
         """
-        lo, hi = self.settings.classify_low, self.settings.classify_high
+        s = self.settings
+        by = f"{s.classifier_model}@{s.classifier_effort}"
         out, unsure = {}, []
-        for it in listings:
+        for batch in self._batches(listings):
             try:
-                p, mixed = self.decider.decide(it)
+                answers = _ask(self.client, s.classifier_model, s.classifier_effort, DECIDE_PROMPT, DECIDE_SCHEMA, batch)
             except Exception as exc:  # noqa: BLE001 - 2차 판정으로 넘긴다
-                log.warning("Jev 판정 실패 %s: %s", it.key, exc)
-                unsure.append(it)
-                continue
-            is_mixed = mixed >= self.settings.classify_mixed
-            if p >= hi:
-                out[it.key] = Verdict(True, f"p={p:.2f} mixed={mixed:.2f}", self.settings.classifier_model, p, is_mixed)
-            elif p <= lo and not is_mixed:
-                out[it.key] = Verdict(False, f"p={p:.2f}", self.settings.classifier_model, p)
-            else:
-                unsure.append(it)
+                log.warning("1차 분류 실패 (%s): %s", by, exc)
+                answers = {}
+            for it in batch:
+                r = answers.get(it.key)
+                decision = r.get("decision") if r else None
+                mixed = bool(r.get("mixed")) if r else False
+                if decision == "it":
+                    out[it.key] = Verdict(True, r.get("reason", ""), by, both=mixed)
+                elif decision == "non_it" and not mixed:
+                    out[it.key] = Verdict(False, r.get("reason", ""), by)
+                else:
+                    unsure.append(it)
         return out, unsure
 
     def _llm_batch(self, batch: list[Listing]) -> dict[str, Verdict]:
-        model = self.settings.classifier_fallback_model
-        rows = [{"key": it.key, **_state(it)} for it in batch]
-        messages = [{"role": "user", "content": f"{PROMPT}\n\n[목록]\n{json.dumps(rows, ensure_ascii=False)}"}]
-        data = chat_json(self.client, model, messages, SCHEMA, self.caps)
-        keys = {it.key for it in batch}
-        return {r["key"]: Verdict(bool(r["is_it"]) or bool(r.get("mixed")), r.get("reason", ""), model,
-                                  both=bool(r.get("mixed")))
-                for r in data.get("results", []) if r.get("key") in keys}
+        s = self.settings
+        by = f"{s.classifier_fallback_model}@{s.classifier_fallback_effort}"
+        answers = _ask(self.client, s.classifier_fallback_model, s.classifier_fallback_effort, PROMPT, SCHEMA, batch)
+        return {k: Verdict(bool(r["is_it"]) or bool(r.get("mixed")), r.get("reason", ""), by, both=bool(r.get("mixed")))
+                for k, r in answers.items()}
 
     def classify(self, listings: list[Listing]) -> dict[str, Verdict]:
         out, unsure = self._decide(listings)
-        log.info("Jev 판정 %d건 (비용 $%.5f), 2차 판정 대상 %d건",
-                 len(out), getattr(self.decider, "cost", 0.0), len(unsure))
-        size = self.settings.classify_batch
-        for i in range(0, len(unsure), size):
-            batch = unsure[i:i + size]
+        log.info("1차 판정 %d건, 2차 판정 대상 %d건", len(out), len(unsure))
+        for batch in self._batches(unsure):
             try:
                 out.update(self._llm_batch(batch))
             except Exception as exc:  # noqa: BLE001

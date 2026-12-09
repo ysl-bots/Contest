@@ -6,7 +6,7 @@
 | 자산 | 위치 | 노출 시 영향 |
 |---|---|---|
 | `ISSUE_TOKEN` (PAT/App 토큰) | Actions secret | 발행 저장소 Issue 작성·잠금, 상호작용 제한(Administration) 조작 |
-| `OPENROUTER_API_KEY` | Actions secret | 과금 남용 |
+| Claude API 액세스 토큰 | WIF로 job마다 발급 (GitHub OIDC → 단기 토큰, 저장소에 secret 없음) | 과금 남용. federation rule이 `main` 브랜치·이 저장소만 허용해야 함 |
 | 이 저장소 쓰기 권한 | 워크플로 `contents: write` | 코드·상태 변조, 악성 워크플로 실행 |
 | 발행 Issue 본문 | 구독자에게 알림 발송 | 피싱 링크·악성 콘텐츠 유포 |
 
@@ -16,7 +16,7 @@
 ### 1. 비밀값
 - 토큰·API 키·`.env`가 커밋되지 않는지 (테스트 fixture, 로그 출력, 예시 파일 포함).
 - 비밀값이 로그·예외 메시지·Issue 본문·artifact(`state.json`, `manual-published.txt`)에 들어가지 않는지.
-- 비밀값을 원래 대상(GitHub API, OpenRouter) 외의 호스트로 보내는 코드가 없는지. `Authorization` 헤더가 붙은 요청의 URL이 설정/입력으로 바뀔 수 있으면 지적합니다.
+- 비밀값을 원래 대상(GitHub API, Claude API) 외의 호스트로 보내는 코드가 없는지. OIDC 토큰 파일(`ANTHROPIC_IDENTITY_TOKEN_FILE`)이 작업 디렉터리 안에 쓰이거나 로그·artifact에 남지 않는지. `Authorization` 헤더가 붙은 요청의 URL이 설정/입력으로 바뀔 수 있으면 지적합니다.
 
 ### 2. GitHub Actions
 - `pull_request_target`, `workflow_run`에서 PR 코드를 checkout·실행하는 패턴 금지. 외부 PR에 secret이 노출되지 않아야 합니다.

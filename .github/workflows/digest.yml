@@ -17,10 +17,12 @@ on:
         type: string
         default: ""
 
-# Issue는 별도 저장소(vars.ISSUE_REPO, vars.NON_IT_ISSUE_REPO)에 ISSUE_TOKEN으로 발행하므로 이 저장소에는 상태 커밋 권한만 필요
+# Issue는 별도 저장소(vars.ISSUE_REPO, vars.NON_IT_ISSUE_REPO)에 ISSUE_TOKEN으로 발행하므로 이 저장소에는 상태 커밋 권한만 필요.
+# id-token: Claude API를 API 키 없이 Workload Identity Federation(GitHub OIDC)으로 호출하기 위해 필요
 permissions:
   contents: write
   actions: read
+  id-token: write
 
 concurrency:
   group: weekly-digest
@@ -28,17 +30,22 @@ concurrency:
 
 env:
   DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
-  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  # Claude API 인증 (Workload Identity Federation). 비밀값이 아니므로 Variables에 둔다
+  ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+  ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+  ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+  ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+  ANTHROPIC_IDENTITY_TOKEN_FILE: /tmp/anthropic-oidc.jwt # 작업 디렉터리 밖이라 커밋·artifact에 섞이지 않음
   ISSUE_TOKEN: ${{ secrets.ISSUE_TOKEN }}
   ISSUE_REPO: ${{ vars.ISSUE_REPO }}
   NON_IT_ISSUE_REPO: ${{ vars.NON_IT_ISSUE_REPO }}
   VLM_MODEL: ${{ vars.VLM_MODEL }}
   VLM_FALLBACK_MODEL: ${{ vars.VLM_FALLBACK_MODEL }}
+  VLM_EFFORT: ${{ vars.VLM_EFFORT }}
   CLASSIFIER_MODEL: ${{ vars.CLASSIFIER_MODEL }}
+  CLASSIFIER_EFFORT: ${{ vars.CLASSIFIER_EFFORT }}
   CLASSIFIER_FALLBACK_MODEL: ${{ vars.CLASSIFIER_FALLBACK_MODEL }}
-  CLASSIFY_LOW: ${{ vars.CLASSIFY_LOW }}
-  CLASSIFY_HIGH: ${{ vars.CLASSIFY_HIGH }}
-  CLASSIFY_MIXED: ${{ vars.CLASSIFY_MIXED }}
+  CLASSIFIER_FALLBACK_EFFORT: ${{ vars.CLASSIFIER_FALLBACK_EFFORT }}
   MAX_ITEMS: ${{ inputs.max_items }}
 
 jobs:
@@ -87,7 +94,9 @@ jobs:
           cache: pip
       - run: pip install -e .
       - name: Classify
-        run: python -m contest_digest classify
+        run: |
+          scripts/gha-anthropic-oidc.sh
+          python -m contest_digest classify
       - uses: actions/upload-artifact@v4
         with:
           name: state-classify
@@ -122,6 +131,7 @@ jobs:
           path: data
       - name: Run
         run: |
+          scripts/gha-anthropic-oidc.sh
           if [ "$DRY_RUN" = "true" ]; then
             python -m contest_digest run --track it --no-classify --dry-run | tee "$GITHUB_STEP_SUMMARY"
           else
@@ -171,6 +181,7 @@ jobs:
           path: data
       - name: Run
         run: |
+          scripts/gha-anthropic-oidc.sh
           if [ "$DRY_RUN" = "true" ]; then
             python -m contest_digest run --track non-it --no-classify --dry-run | tee "$GITHUB_STEP_SUMMARY"
           else

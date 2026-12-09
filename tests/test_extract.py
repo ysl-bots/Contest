@@ -4,11 +4,12 @@ from types import SimpleNamespace
 
 from contest_digest.config import Settings
 from contest_digest.extract import Extractor
-from contest_digest.llm import ModelCaps
 from contest_digest.models import Detail, Listing
 
 
-class FakeCompletions:
+class FakeMessages:
+    """client.messages.create 대역. 문자열은 text 블록 응답, 예외는 raise, SimpleNamespace는 그대로 응답."""
+
     def __init__(self, outputs):
         self.outputs = list(outputs)
         self.requests = []
@@ -18,12 +19,16 @@ class FakeCompletions:
         out = self.outputs.pop(0)
         if isinstance(out, Exception):
             raise out
-        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=out))])
+        if isinstance(out, SimpleNamespace):
+            return out
+        # Haiku 5.5는 thinking 블록이 text 앞에 올 수 있다
+        return SimpleNamespace(stop_reason="end_turn", stop_details=None,
+                               content=[SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=out)])
 
 
 def fake_client(outputs):
-    comp = FakeCompletions(outputs)
-    return SimpleNamespace(chat=SimpleNamespace(completions=comp)), comp
+    msgs = FakeMessages(outputs)
+    return SimpleNamespace(messages=msgs), msgs
 
 
 def good(today, **over):
@@ -49,9 +54,6 @@ def detail(today, posters=("https://www.wevity.com/upload/a.jpg",)):
     return Detail(listing, "본문", list(posters), today - timedelta(days=10), today + timedelta(days=5), listing.url)
 
 
-CAPS = ModelCaps("unused", {"main/model": {"structured_outputs"}, "fallback/model": {"structured_outputs"}})
-
-
 def settings():
     s = Settings()
     s.vlm_model, s.vlm_fallback_model = "main/model", "fallback/model"
@@ -60,54 +62,56 @@ def settings():
 
 def test_success_sends_schema_and_image(http, today):
     client, comp = fake_client([good(today)])
-    c = Extractor(settings(), http, client, CAPS).extract(detail(today), today)
+    c = Extractor(settings(), http, client).extract(detail(today), today)
     assert not c.needs_review and c.category == "AI/데이터"
     req = comp.requests[0]
     assert req["model"] == "main/model"
-    assert req["response_format"]["type"] == "json_schema"
-    assert req["extra_body"]["provider"]["require_parameters"] is True
-    images = [p for p in req["messages"][0]["content"] if p["type"] == "image_url"]
-    assert images[0]["image_url"]["url"].startswith("data:image/jpeg;base64,")
+    assert req["output_config"]["effort"] == "medium"
+    assert req["output_config"]["format"]["type"] == "json_schema"
+    assert req["output_config"]["format"]["schema"]["additionalProperties"] is False
+    assert "temperature" not in req  # Haiku 5.5에서 400
+    content = req["messages"][0]["content"]
+    assert content[0]["type"] == "image"  # 이미지가 텍스트보다 먼저
+    assert content[0]["source"]["type"] == "base64" and content[0]["source"]["media_type"] == "image/jpeg"
     assert c.source_url == "https://www.wevity.com/?ix=900001"  # URL은 수집 데이터로 고정
 
 
 def test_retry_then_fallback(http, today):
     bad_date = good(today, apply_end="2026/13/40")
     client, comp = fake_client([bad_date, "not json", good(today)])
-    c = Extractor(settings(), http, client, CAPS).extract(detail(today), today)
+    c = Extractor(settings(), http, client).extract(detail(today), today)
     assert [r["model"] for r in comp.requests] == ["main/model", "main/model", "fallback/model"]
-    assert "검증에 실패" in comp.requests[1]["messages"][0]["content"][1]["text"]
+    assert "검증에 실패" in comp.requests[1]["messages"][0]["content"][-1]["text"]
     assert not c.needs_review
 
 
 def test_all_fail_marks_review(http, today):
     client, _ = fake_client([RuntimeError("boom")] * 3)
-    c = Extractor(settings(), http, client, CAPS).extract(detail(today), today)
+    c = Extractor(settings(), http, client).extract(detail(today), today)
     assert c.needs_review and any("VLM 추출 실패" in r for r in c.review_reasons)
     assert c.title == "제1회 가상 AI 데이터 분석 경진대회" and c.apply_end == (today + timedelta(days=5)).isoformat()
 
 
 def test_deadline_mismatch_prefers_metadata(http, today):
     client, _ = fake_client([good(today, apply_end=(today + timedelta(days=6)).isoformat())])
-    c = Extractor(settings(), http, client, CAPS).extract(detail(today), today)
+    c = Extractor(settings(), http, client).extract(detail(today), today)
     assert c.apply_end == (today + timedelta(days=5)).isoformat()
     assert c.needs_review and "마감일 불일치" in c.review_reasons[0]
 
 
 def test_no_poster_is_not_review(http, today):
     client, comp = fake_client([good(today)])
-    c = Extractor(settings(), http, client, CAPS).extract(detail(today, posters=()), today)
+    c = Extractor(settings(), http, client).extract(detail(today, posters=()), today)
     assert not c.needs_review
     assert all(p["type"] == "text" for p in comp.requests[0]["messages"][0]["content"])
 
 
-def test_model_without_structured_outputs_uses_json_object(http, today):
-    client, comp = fake_client(["```json\n" + good(today) + "\n```"])
-    caps = ModelCaps("unused", {"main/model": {"response_format"}})
-    c = Extractor(settings(), http, client, caps).extract(detail(today), today)
-    req = comp.requests[0]
-    assert req["response_format"] == {"type": "json_object"} and "extra_body" not in req
-    assert req["messages"][0]["role"] == "system" and "apply_end" in req["messages"][0]["content"]
+def test_refusal_and_truncation_go_to_next_model(http, today):
+    refusal = SimpleNamespace(stop_reason="refusal", stop_details=SimpleNamespace(category="general_harms"), content=[])
+    cut = SimpleNamespace(stop_reason="max_tokens", stop_details=None, content=[SimpleNamespace(type="text", text="{")])
+    client, comp = fake_client([refusal, cut, good(today)])
+    c = Extractor(settings(), http, client).extract(detail(today), today)
+    assert [r["model"] for r in comp.requests] == ["main/model", "main/model", "fallback/model"]
     assert not c.needs_review
 
 
