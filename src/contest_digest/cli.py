@@ -11,6 +11,7 @@ import sys
 
 from .config import TRACKS, Settings, today_kst
 from .http import HttpClient
+from .llm import has_credentials, make_client
 from .offline import FixtureHttp
 from .pipeline import classify_new, collect, process, save_marks
 from .publish import create_issue, lock_issue, renew_interaction_limit
@@ -36,8 +37,9 @@ def cmd_collect(args, settings: Settings) -> int:
 def _use_llm(args, settings: Settings) -> bool:
     if args.no_llm:
         return False
-    if not settings.openrouter_api_key:
-        logging.warning("OPENROUTER_API_KEY 없음 → LLM 없이 키워드 분류·메타데이터만 사용")
+    if not has_credentials():
+        logging.warning("Claude API 자격 증명 없음 (WIF 환경변수·ANTHROPIC_API_KEY·ANTHROPIC_PROFILE) "
+                        "→ LLM 없이 키워드 분류·메타데이터만 사용")
         return False
     return True
 
@@ -123,38 +125,29 @@ def cmd_run(args, settings: Settings) -> int:
 
 
 def cmd_check_model(args, settings: Settings) -> int:
-    """설정된 모델의 존재 여부, 이미지 입력, JSON 출력 방식을 확인한다."""
-    import requests
+    """자격 증명으로 Models API를 호출해 인증과 설정된 모델 ID를 확인한다 (토큰 과금 없음)."""
+    import anthropic
 
-    data = requests.get(f"{settings.openrouter_base_url}/models", timeout=30).json()["data"]
-    by_id = {m["id"]: m for m in data}
+    if not has_credentials():
+        print("✗ Claude API 자격 증명 없음 (WIF 환경변수·ANTHROPIC_API_KEY·ANTHROPIC_PROFILE)")
+        return 1
+    client = make_client()
+    roles = [("VLM", settings.vlm_model, settings.vlm_effort),
+             ("VLM 대체", settings.vlm_fallback_model, settings.vlm_effort),
+             ("분류 1차", settings.classifier_model, settings.classifier_effort),
+             ("분류 2차", settings.classifier_fallback_model, settings.classifier_fallback_effort)]
     ok = True
-    roles = [("VLM", settings.vlm_model, True), ("VLM 대체", settings.vlm_fallback_model, True),
-             ("분류 대체", settings.classifier_fallback_model, False)]
-    for role, model, need_image in roles:
-        m = by_id.get(model)
-        if not m:
+    for role, model, effort in roles:
+        try:
+            m = client.models.retrieve(model)
+        except anthropic.NotFoundError:
             print(f"✗ [{role}] {model}: 모델 없음")
             ok = False
             continue
-        image = "image" in m.get("architecture", {}).get("input_modalities", [])
-        so = "structured_outputs" in m.get("supported_parameters", [])
-        price = m.get("pricing", {})
-        usable = image or not need_image
-        mode = "json_schema" if so else "json_object 대체"
-        print(f"{'✓' if usable else '✗'} [{role}] {model}: image={image} 출력={mode} "
-              f"prompt=${price.get('prompt')}/tok completion=${price.get('completion')}/tok")
-        ok &= usable
-    # Jev 같은 결정 모델은 /models 목록에 없으므로 엔드포인트 정보로 확인한다
-    model = settings.classifier_model.lstrip("~")
-    resp = requests.get(f"{settings.openrouter_base_url}/models/{model}/endpoints", timeout=30)
-    endpoints = resp.json().get("data", {}).get("endpoints", []) if resp.ok else []
-    if endpoints:
-        price = endpoints[0].get("pricing", {})
-        print(f"✓ [분류] {settings.classifier_model}: Decisions API prompt=${price.get('prompt')}/tok")
-    else:
-        print(f"✗ [분류] {settings.classifier_model}: 엔드포인트 없음")
-        ok = False
+        except anthropic.AuthenticationError as exc:
+            print(f"✗ 인증 실패: {exc}")
+            return 1
+        print(f"✓ [{role}] {model} ({m.display_name}) effort={effort}")
     return 0 if ok else 1
 
 
@@ -179,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--dry-run", action="store_true", help="Issue 생성·상태 저장 없이 마크다운만 출력")
     p_run.add_argument("--no-llm", action="store_true", help="VLM 없이 메타데이터만 사용")
     p_run.add_argument("--max-items", type=int, help="트랙별 처리 상한")
-    sub.add_parser("check-model", help="설정된 VLM 모델의 기능 지원 여부 확인")
+    sub.add_parser("check-model", help="Claude API 인증과 설정된 모델 ID 확인 (과금 없음)")
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,

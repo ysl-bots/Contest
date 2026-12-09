@@ -36,10 +36,10 @@ IT·데이터·AI 공모전을 매주 모아 VLM으로 구조화하고, GitHub I
 ### VLM
 | 항목 | 결정 |
 |---|---|
-| API | OpenRouter, `openai` SDK + `base_url=https://openrouter.ai/api/v1` |
-| 모델 | `VLM_MODEL`(주, 저가), `VLM_FALLBACK_MODEL`(대체). 둘 다 환경변수/설정값이며 기본값만 config에 둠 |
-| 구조화 | `response_format={"type":"json_schema", strict}` + `provider.require_parameters=true` |
-| 이미지 | 러너에서 다운로드(Referer 포함) → 최대 변 1568px로 리사이즈 → JPEG base64 data URL |
+| API | Claude API, `anthropic` SDK. 인증은 GitHub Actions OIDC → Workload Identity Federation (API 키 secret 없음, 2026-12-09 변경) |
+| 모델 | `VLM_MODEL`(주), `VLM_FALLBACK_MODEL`(대체). 기본 둘 다 `claude-haiku-5-5`, `VLM_EFFORT=medium` |
+| 구조화 | `output_config.format`(json_schema structured outputs). Haiku 5.5는 thinking이 기본이라 응답의 text 블록만 읽고, `temperature`는 보내지 않음(400). `refusal`·`max_tokens` 종료는 실패로 보고 다음 시도로 넘김 |
+| 이미지 | 러너에서 다운로드(Referer 포함) → 최대 변 1568px로 리사이즈 → JPEG base64 이미지 블록 (텍스트보다 앞에 둠) |
 | 포스터 | 최대 2장. 없으면 텍스트만으로 추출 |
 | 상한 | 실행당 VLM 대상 최대 50건. 넘치는 건은 `pending`으로 목록 정보와 함께 저장 → 다음 실행에서 재분류 없이 최우선 처리 (2026-10-27 변경) |
 | 재시도 | 검증 실패 시 같은 모델로 1회 재시도 → 실패하면 대체 모델 1회 → 그래도 실패하면 `needs_review=true` |
@@ -71,7 +71,7 @@ needs_review: bool         review_reasons: [str]
 
 ### 품질·테스트
 - 소스별 HTML fixture로 파서 단위 테스트
-- extract 테스트는 OpenAI 클라이언트를 mock
+- extract·classify 테스트는 Anthropic 클라이언트(`messages.create`)를 mock
 - render 스냅샷 테스트
 - 정답 JSON 5건: `tests/golden/`, `scripts/eval_golden.py`로 수동 평가 (CI 제외)
 
@@ -82,22 +82,21 @@ needs_review: bool         review_reasons: [str]
 |---|---|
 | 위치 | dedupe 뒤, fetch 앞. 상세 페이지·포스터를 받기 전에 걸러 요청 수와 VLM 비용을 줄임 |
 | 입력 | 목록 메타데이터(제목·주최·분야 태그)만 |
-| 1차 | `typesafe/jev-1.14` (TypeSafe Jev 결정 모델). OpenRouter `/api/alpha/decisions`에 건별 `noul`(yes/no) 질문 → IT일 확률. p≥0.5면 IT, p≤0.3면 비IT (초기 느슨한 기준, 운영하며 `CLASSIFY_HIGH/LOW` 변수로 상향) |
-| 2차 | 0.3<p<0.5(애매)이거나 Jev 호출이 실패한 건만 `qwen/qwen3.7-flash`에 40건씩 배치로 다시 판정 |
+| 1차 | 결정 모델 `CLASSIFIER_MODEL`(`claude-haiku-5-5`, effort `low`). 40건씩 배치로 건별 `decision`(it / non_it / unsure)과 `mixed`를 받음. 확신이 없으면 unsure (2026-12-09, Jev에서 교체) |
+| 2차 | 1차가 unsure이거나 답이 없거나 호출이 실패한 건, 그리고 non_it이지만 mixed인 건만 `CLASSIFIER_FALLBACK_MODEL`(`claude-haiku-5-5`, effort `medium`)에 40건씩 배치로 다시 판정 |
 | 3차 | 2차에서도 답이 없으면 키워드 규칙 |
 | 기준 | AI·데이터·SW개발·해커톤·보안·디지털 서비스 기획은 IT. AI 도구로 만드는 영상·이미지 창작 공모는 비IT |
-| 융합 | IT와 비IT 전문 분야(금융·경영·디자인 등)가 함께 핵심이거나 애매한 건은 두 트랙 모두 발송. Jev에 `mixed` 질문을 함께 던져 p≥`CLASSIFY_MIXED`(0.5)면 융합, 2차 LLM은 `mixed` 필드, 키워드 규칙은 IT 키워드+`MIXED_KEYWORDS`. 상세(VLM)와 목록 판정이 엇갈려도 융합으로 처리. state에 `both`·`sent_in` 기록 |
+| 융합 | IT와 비IT 전문 분야(금융·경영·디자인 등)가 함께 핵심이거나 애매한 건은 두 트랙 모두 발송. 1차·2차 모두 `mixed` 필드로 융합을 받고, 키워드 규칙은 IT 키워드+`MIXED_KEYWORDS`. 상세(VLM)와 목록 판정이 엇갈려도 융합으로 처리. state에 `both`·`sent_in` 기록 |
 | 기록 | 분류 결과는 `state.json`의 `it`에 남겨 재분류하지 않음. IT 트랙에서 VLM이 비IT로 판단(is_it=false, 비IT category)하면 Non-IT 트랙으로 넘김 |
 | 공모전 범위 (IT·Non-IT 공통) | 단발성 이벤트(지속 활동 불필요)이면서 수상·상금·수고비 등 보상이 명확한 경진대회·공모전만 본문에 올림. 서포터즈·기자단 등은 제목 키워드로 추출 전에, 나머지는 VLM `is_competition=false`로 걸러 본문 맨 아래 접힌 토글(`<details>`)에 링크만 남김 (2026-10-27) |
 | 실행 | classify → publish-it → publish-non-it 세 job을 순서대로. 트랙별 VLM 상한 50건이라 job별 timeout을 둠 |
 | 중복 | 정규화 제목(괄호 부연·기호 제거)이 같으면 소스가 달라도 1건만 발송. `[2026 서울관광 프롬프톤] 참가자모집`처럼 괄호 밖이 꼬리말뿐이면 괄호 안을 핵심 제목으로 씀 |
-| JSON 출력 | 모델이 structured outputs를 지원하면 json_schema, 아니면 json_object + 프롬프트 스키마 (`qwen/qwen3.7-flash`가 여기에 해당 [사실: /models 조회]) |
+| JSON 출력 | structured outputs(`output_config.format`)로 스키마 강제 |
 
-**모델 선택 근거 [사실: 2026-10-27 실측]**
-- `typesafe/jev-router`는 분류기가 아니라 **요청마다 다른 LLM을 골라 주는 라우터**임. 짧은 yes/no 질문 하나를 `anthropic/claude-sonnet-5.5`로 보냄 → 단순 분류에 비해 과한 비용.
-- `typesafe/jev-latest`라는 ID는 없음. `~typesafe/jev-latest`(최신 Jev로 리다이렉트)와 `typesafe/jev-1.14`는 chat/completions가 아닌 Decisions API 전용 모델.
-- Jev 1.14 샘플 7건: 빅데이터 0.96 · 보안 0.96 · AI 아이디어 0.85 · 모바일신분증 0.83 / AI 도구 영상 0.08 · 슬로건 0.08 / 창업 IR 0.50(애매 → 2차). 건당 약 $0.00002, 약 0.5초.
-- `~typesafe/jev-latest` 대신 버전을 고정(`jev-1.14`)한 이유: 모델이 바뀌면 판정 기준이 몰래 달라지기 때문. 버전 올리기는 `CLASSIFIER_MODEL` 변수로 함.
+**모델 선택 (2026-12-09)**
+- OpenRouter(Jev 결정 모델 + qwen/deepseek)에서 Claude API로 전환. 결정·추출 모두 `claude-haiku-5-5`, effort는 1차 결정 `low`, 2차 분류·추출 `medium`.
+- Jev는 확률(p)을 주었지만 Claude는 확률 대신 it / non_it / unsure 세 값으로 답하게 해 `CLASSIFY_LOW/HIGH/MIXED` 임계값을 없앰.
+- 이전 OpenRouter·Jev 조사 내용은 git 이력에 있음.
 
 ## 2. 조사 결과 (근거)
 
@@ -116,11 +115,11 @@ needs_review: bool         review_reasons: [str]
   → 결정: 토큰은 `ISSUE_TOKEN` 시크릿이 있으면 그것을 쓰고, 없으면 `GITHUB_TOKEN`을 씀. 첫 배포 때 실제 메일 수신을 테스트해서 이 문서를 갱신함.
 - **cron [사실]**: UTC 기준이며 부하가 높으면 지연되거나 누락될 수 있음 → 비정각 47분으로 설정.
 
-### OpenRouter [사실]
-- Structured outputs 지원은 모델이 아니라 **프로바이더 엔드포인트별**로 다름.
-- `require_parameters: true`를 주면 지원하는 엔드포인트로만 라우팅됨.
-- 모델별 지원 여부는 `/api/v1/models`의 `supported_parameters`(`structured_outputs`, `response_format`)와 `architecture.input_modalities`(`image`)로 확인함 → `contest_digest check-model` 명령으로 실행 전에 검증.
-- 기본 모델 **[사실: 2026-10-27 `/models` 조회]**: 추출 주 `qwen/qwen3.7-flash`(structured outputs 미지원 → json_object 대체), 대체 `deepseek/deepseek-v4.1-flash`. 둘 다 image 입력 지원. 실제 추출 품질은 **(미확인)** 이며 정답 JSON 평가로 확인 예정.
+### Claude API [사실: 2026-12-09 확인]
+- GitHub Actions는 `id-token: write`로 OIDC 토큰(aud `https://api.anthropic.com`, 약 5분 만료)을 받고, SDK가 `ANTHROPIC_IDENTITY_TOKEN_FILE`을 읽어 Anthropic 단기 토큰으로 교환·갱신함. 토큰 파일은 `scripts/gha-anthropic-oidc.sh`가 3분마다 새로 씀.
+- federation rule은 `repo:ysl-bots/Contest:ref:refs/heads/main`만 허용 → PR·다른 브랜치·fork 실행은 인증 불가.
+- `contest_digest check-model`은 Models API로 인증과 모델 ID를 확인함 (토큰 과금 없음).
+- 추출 품질은 **(미확인)** 이며 정답 JSON 평가(`scripts/eval_golden.py`)로 확인 예정.
 
 ### 레퍼런스 사용
 구조와 아이디어만 참고했고 코드는 복사하지 않았으므로 라이선스상 문제는 없음.
@@ -136,7 +135,7 @@ needs_review: bool         review_reasons: [str]
 1. 위비티·링커리어 이용약관상 수집 허용 범위
 2. GITHUB_TOKEN으로 만든 Issue의 Watch 메일 발송 여부 (첫 실행 때 테스트하고, 안 되면 PAT 또는 GitHub App 사용)
 3. bot 커밋이 60일 비활성 판정에서 활동으로 인정되는지
-4. Jev 판정 품질 (샘플 7건만 확인함). 첫 몇 주는 `-v` 로그의 판정 근거(p값)를 보고 임계값(0.3/0.5)을 조정할 필요가 있음. Decisions API는 alpha 단계라 사양이 바뀔 수 있음 (미확인)
+4. Haiku 1차 결정(effort low) 품질 (미확인). 첫 몇 주는 `-v` 로그의 판정 근거(모델·사유)와 unsure 비율을 보고 effort나 프롬프트를 조정할 필요가 있음
 5. 링커리어 `__NEXT_DATA__` 스키마의 안정성 (깨지면 소스 실패로 보고)
 6. Issue 생성 시 없는 라벨(`digest`)이 자동으로 만들어지는지 (미확인. 안 되면 라벨을 수동으로 생성)
 

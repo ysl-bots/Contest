@@ -20,7 +20,7 @@ def _env(name: str, default: str) -> str:
     return value or default
 
 
-# API 키가 없거나 분류 모델이 모두 실패했을 때 쓰는 대체 규칙.
+# Claude API 자격 증명이 없거나 분류 모델이 모두 실패했을 때 쓰는 대체 규칙.
 # IT·데이터·AI 판단용 제목 키워드. 영문은 단어 경계로, 한글은 부분 문자열로 매칭한다
 IT_KEYWORDS = [
     "ai", "data", "hackathon", "sw", "software", "app", "web", "it", "ict", "iot", "llm",
@@ -50,18 +50,16 @@ NON_IT_CATEGORIES = {"기획/마케팅", "디자인/영상", "문학/글쓰기",
 
 @dataclass
 class Settings:
-    openrouter_api_key: str = field(default_factory=lambda: os.environ.get("OPENROUTER_API_KEY", ""))
-    openrouter_base_url: str = field(default_factory=lambda: _env("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"))
-    vlm_model: str = field(default_factory=lambda: _env("VLM_MODEL", "qwen/qwen3.7-flash"))
-    vlm_fallback_model: str = field(default_factory=lambda: _env("VLM_FALLBACK_MODEL", "deepseek/deepseek-v4.1-flash"))
-    classifier_model: str = field(default_factory=lambda: _env("CLASSIFIER_MODEL", "typesafe/jev-1.14"))
-    classifier_fallback_model: str = field(default_factory=lambda: _env("CLASSIFIER_FALLBACK_MODEL", "qwen/qwen3.7-flash"))
-    # Jev 확률이 high 이상이면 IT, low 이하면 비IT, 그 사이는 2차 LLM에 다시 묻는다.
-    # 초기값은 IT를 넓게 통과시키는 느슨한 기준. 품질을 보며 변수로 올린다.
-    classify_low: float = field(default_factory=lambda: float(_env("CLASSIFY_LOW", "0.3")))
-    classify_high: float = field(default_factory=lambda: float(_env("CLASSIFY_HIGH", "0.5")))
-    # Jev가 준 융합 확률이 이 값 이상이면 두 트랙 모두에 보낸다
-    classify_mixed: float = field(default_factory=lambda: float(_env("CLASSIFY_MIXED", "0.5")))
+    # Claude 모델 ID와 effort(low/medium/high/xhigh/max). effort가 thinking 깊이와 비용을 정한다
+    vlm_model: str = field(default_factory=lambda: _env("VLM_MODEL", "claude-haiku-5-5"))
+    vlm_fallback_model: str = field(default_factory=lambda: _env("VLM_FALLBACK_MODEL", "claude-haiku-5-5"))
+    vlm_effort: str = field(default_factory=lambda: _env("VLM_EFFORT", "medium"))
+    # 1차 결정 모델: 목록 배치를 it / non_it / unsure로 빠르게 가른다
+    classifier_model: str = field(default_factory=lambda: _env("CLASSIFIER_MODEL", "claude-haiku-5-5"))
+    classifier_effort: str = field(default_factory=lambda: _env("CLASSIFIER_EFFORT", "low"))
+    # 2차 LLM: 1차가 unsure로 두었거나 실패한 건만 다시 판정한다
+    classifier_fallback_model: str = field(default_factory=lambda: _env("CLASSIFIER_FALLBACK_MODEL", "claude-haiku-5-5"))
+    classifier_fallback_effort: str = field(default_factory=lambda: _env("CLASSIFIER_FALLBACK_EFFORT", "medium"))
     classify_batch: int = field(default_factory=lambda: int(_env("CLASSIFY_BATCH", "40")))
     max_items: int = field(default_factory=lambda: int(_env("MAX_ITEMS", "50")))
     max_posters: int = field(default_factory=lambda: int(_env("MAX_POSTERS", "2")))
