@@ -85,7 +85,7 @@ needs_review: bool         review_reasons: [str]
 | 1차 | 결정 모델 `CLASSIFIER_MODEL`(`claude-haiku-5-5`, effort `low`). 40건씩 배치로 건별 `decision`(it / non_it / unsure)과 `mixed`를 받음. 확신이 없으면 unsure (2026-12-09, Jev에서 교체) |
 | 2차 | 1차가 unsure이거나 답이 없거나 호출이 실패한 건, 그리고 non_it이지만 mixed인 건만 `CLASSIFIER_FALLBACK_MODEL`(`claude-haiku-5-5`, effort `medium`)에 40건씩 배치로 다시 판정 |
 | 3차 | 2차에서도 답이 없으면 키워드 규칙 |
-| 기준 | AI·데이터·SW개발·해커톤·보안·디지털 서비스 기획은 IT. AI 도구로 만드는 영상·이미지 창작 공모는 비IT |
+| 기준 | AI·데이터·SW개발·해커톤·보안·디지털 서비스 기획은 IT. AI 도구로 만드는 영상·이미지·음악·광고 창작 공모는 비IT이고 융합도 아님 (1차·2차 프롬프트 맨 앞 규칙 `AI_CREATIVE_RULE`. Haiku 전환 첫 dry-run에서 이런 공모가 융합으로 IT 트랙에 섞여 추가, 2026-12-09) |
 | 융합 | IT와 비IT 전문 분야(금융·경영·디자인 등)가 함께 핵심이거나 애매한 건은 두 트랙 모두 발송. 1차·2차 모두 `mixed` 필드로 융합을 받고, 키워드 규칙은 IT 키워드+`MIXED_KEYWORDS`. 상세(VLM)와 목록 판정이 엇갈려도 융합으로 처리. state에 `both`·`sent_in` 기록 |
 | 기록 | 분류 결과는 `state.json`의 `it`에 남겨 재분류하지 않음. IT 트랙에서 VLM이 비IT로 판단(is_it=false, 비IT category)하면 Non-IT 트랙으로 넘김 |
 | 공모전 범위 (IT·Non-IT 공통) | 단발성 이벤트(지속 활동 불필요)이면서 수상·상금·수고비 등 보상이 명확한 경진대회·공모전만 본문에 올림. 서포터즈·기자단 등은 제목 키워드로 추출 전에, 나머지는 VLM `is_competition=false`로 걸러 본문 맨 아래 접힌 토글(`<details>`)에 링크만 남김 (2026-10-27) |

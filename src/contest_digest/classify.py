@@ -14,7 +14,7 @@ import logging
 from dataclasses import dataclass
 
 from .config import Settings
-from .filters import is_it_related, is_mixed_related
+from .filters import is_ai_creative, is_it_related, is_mixed_related
 from .llm import call_json, make_client
 from .models import Listing
 
@@ -25,13 +25,23 @@ IT_CRITERIA = {
     "false": "슬로건, 영상·사진, 디자인, 문학, 마케팅, 일반 창업처럼 기술이 핵심이 아니거나 AI 도구를 써서 창작물만 만드는 공모다.",
 }
 
+# 생성형 AI 창작 공모는 "AI"와 "디자인·영상 작품"이 함께 나와 IT 기준과 융합 기준에 동시에 걸리기 쉽다.
+# 이전 결정 모델(Jev)은 이런 공모를 비IT로 보냈으므로 두 기준보다 먼저 적용되는 규칙으로 못 박는다 (2026-12-09)
+AI_CREATIVE_RULE = (
+    "AI 도구(영상·이미지·음악 생성 AI 등)로 영상·숏폼·이미지·사진·음악·CM송·광고·포스터·웹툰·굿즈 같은 창작물을 "
+    "만들어 내는 공모는 제목에 AI가 있어도 IT가 아니고 융합도 아닙니다. "
+    "예: AI 숏폼 영상 공모전, AI CM송 SNS 홍보 공모전, AI로 디저트를 표현하는 이미지 공모전, AI 광고 영상제."
+)
+
 MIXED_CRITERIA = {
-    "true": "AI·데이터를 도구로 쓰지만 금융·재무설계·경영·마케팅·디자인·정책 같은 비IT 전문 지식이나 산출물(보고서·기획서·작품)이 평가의 핵심이다. 예: AI 활용 재무설계 콘테스트.",
-    "false": "기술 구현·분석이 핵심이고 다른 분야는 주제·소재일 뿐이다(예: 관광 서비스 해커톤), 또는 기술과 무관하다.",
+    "true": "참가자가 AI·데이터 분석이나 디지털 서비스 기획 같은 기술 작업을 실제로 하면서, 금융·재무설계·경영·마케팅 전략·정책 같은 비IT 전문 지식이 담긴 보고서·기획서가 평가의 핵심이다. 예: AI 활용 재무설계 콘테스트, 데이터 기반 정책 제안 공모전.",
+    "false": "기술 구현·분석이 핵심이고 다른 분야는 주제·소재일 뿐이다(예: 관광 서비스 해커톤), AI 도구로 창작물만 만든다, 또는 기술과 무관하다.",
 }
 
 DECIDE_PROMPT = f"""다음 공모전 목록의 각 항목이 IT·데이터·AI 분야인지 빠르게 판정하세요.
 참가자가 기술을 구현·분석·기획하는 것이 핵심인지가 기준입니다.
+
+가장 먼저 적용하는 규칙: {AI_CREATIVE_RULE} 이런 공모는 decision="non_it", mixed=false입니다.
 
 decision="it": {IT_CRITERIA["true"]}
 decision="non_it": {IT_CRITERIA["false"]}
@@ -44,11 +54,13 @@ mixed=false: {MIXED_CRITERIA["false"]}
 
 PROMPT = f"""다음 공모전 목록에서 각 항목이 IT·데이터·AI 분야인지 판정하세요.
 
+가장 먼저 적용하는 규칙: {AI_CREATIVE_RULE} 이런 공모는 is_it=false, mixed=false입니다.
+
 IT로 본다(is_it=true): {IT_CRITERIA["true"]}
 IT가 아니다(is_it=false): {IT_CRITERIA["false"]}
 제목만으로 애매하면 분야 태그와 주최를 참고하고, 그래도 애매하면 false로 둡니다.
 
-mixed=true: {MIXED_CRITERIA["true"]} IT인지 아닌지 애매한 경우도 mixed=true로 둡니다.
+mixed=true: {MIXED_CRITERIA["true"]} 위 규칙에 해당하지 않으면서 IT인지 아닌지 애매한 경우도 mixed=true로 둡니다.
 mixed=false: {MIXED_CRITERIA["false"]}
 
 모든 key에 대해 결과를 하나씩 반환하세요. reason은 15자 이내."""
@@ -155,6 +167,8 @@ class Classifier:
 
 
 def keyword_verdict(listing: Listing) -> Verdict:
+    if is_ai_creative(listing):  # 프롬프트의 AI_CREATIVE_RULE과 같은 기준
+        return Verdict(False, "키워드 규칙 (AI 창작)", "keyword")
     is_it = is_it_related(listing)
     return Verdict(is_it, "키워드 규칙", "keyword", both=is_it and is_mixed_related(listing))
 

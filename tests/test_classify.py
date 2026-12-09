@@ -96,3 +96,39 @@ def test_keyword_rule_marks_mixed():
     assert keyword_verdict(L("1", "제1회 전국 대학생 AI 재무설계 콘테스트")).both
     assert not keyword_verdict(L("2", "AI 해커톤")).both
     assert not keyword_verdict(L("3", "재무설계 사례 공모전")).is_it
+
+
+def test_ai_creative_rule_comes_first_in_both_prompts():
+    # 회귀 방지: AI 창작 공모(AI 숏폼·CM송·이미지)가 it+mixed(both)로 IT 트랙에 섞이던 문제 (2026-12-09)
+    from contest_digest.classify import AI_CREATIVE_RULE, DECIDE_PROMPT, MIXED_CRITERIA, PROMPT
+
+    for prompt in (DECIDE_PROMPT, PROMPT):
+        assert AI_CREATIVE_RULE in prompt
+        assert prompt.index(AI_CREATIVE_RULE) < prompt.index("mixed=true")
+    assert "디자인" not in MIXED_CRITERIA["true"]  # 작품(디자인·영상) 산출물만으로는 융합이 아님
+
+
+def test_ai_creative_non_it_stays_out_of_it_track():
+    clf, msgs = make([decide(("wevity:1", "non_it"), ("wevity:2", "it"))])
+    out = clf.classify([L("1", "AI CM송 SNS 홍보 공모전"), L("2", "한국인공지능올림피아드")])
+    assert not out["wevity:1"].is_it and not out["wevity:1"].both
+    assert out["wevity:2"].is_it and len(msgs.requests) == 1
+
+
+def test_keyword_fallback_excludes_ai_creative():
+    # 두 모델이 모두 실패해 키워드 규칙으로 내려가도 AI 창작 공모는 IT·융합이 아니어야 한다 (Codex 리뷰, PR #8)
+    from contest_digest.classify import keyword_verdict
+
+    for title in ("AI 숏폼 영상 공모전", "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전", "제1회 CLIIP AI 웹툰 영상화 공모전",
+                  "생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전"):
+        v = keyword_verdict(L("1", title))
+        assert not v.is_it and not v.both, title
+    for title in ("AI 해커톤", "AI 데이터 시각화 경진대회", "AI 영상 분석 알고리즘 경진대회"):
+        assert keyword_verdict(L("1", title)).is_it, title
+    assert keyword_verdict(L("1", "제1회 전국 대학생 AI 재무설계 콘테스트")).both
+
+
+def test_both_models_fail_on_ai_creative_goes_non_it():
+    clf, _ = make([RuntimeError("503"), RuntimeError("down")])
+    v = clf.classify([L("1", "AI 숏폼 영상 공모전")])["wevity:1"]
+    assert v.by == "keyword" and not v.is_it and not v.both
