@@ -54,7 +54,7 @@ jobs:
     outputs:
       skip: ${{ steps.check.outputs.skip }}
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v9
         id: check
         with:
           script: |
@@ -97,7 +97,7 @@ jobs:
         run: |
           scripts/gha-anthropic-oidc.sh
           python -m contest_digest classify
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: state-classify
           path: data/state.json
@@ -125,7 +125,7 @@ jobs:
           cache: pip
       - run: pip install -e .
       - name: Load state from previous job
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: state-classify
           path: data
@@ -137,13 +137,13 @@ jobs:
           else
             python -m contest_digest run --track it --no-classify
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: state-it
           path: data/state.json
       - name: Record manual publication
         if: ${{ always() && github.event_name == 'workflow_dispatch' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: manual-published-${{ github.run_id }}-${{ github.job }}-${{ github.run_attempt }}
           path: manual-published.txt
@@ -175,7 +175,7 @@ jobs:
           cache: pip
       - run: pip install -e .
       - name: Load state from previous job
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: ${{ needs.publish-it.result == 'success' && 'state-it' || 'state-classify' }}
           path: data
@@ -189,7 +189,7 @@ jobs:
           fi
       - name: Record manual publication
         if: ${{ always() && github.event_name == 'workflow_dispatch' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: manual-published-${{ github.run_id }}-${{ github.job }}-${{ github.run_attempt }}
           path: manual-published.txt
