@@ -6,7 +6,8 @@ import re
 from dataclasses import dataclass
 from datetime import date
 
-from .config import IT_KEYWORDS, IT_ONLY_CATEGORIES, MIXED_KEYWORDS
+from .config import (AI_KEYWORDS, CREATIVE_KEYWORDS, IT_KEYWORDS, IT_ONLY_CATEGORIES, MIXED_KEYWORDS,
+                     TECH_WORK_KEYWORDS)
 from .models import Listing
 
 _ASCII = re.compile(r"[a-z]+")
@@ -24,6 +25,9 @@ def _keyword_pattern(words: list[str]) -> re.Pattern:
 
 _IT_PATTERN = _keyword_pattern(IT_KEYWORDS)
 _MIXED_PATTERN = _keyword_pattern(MIXED_KEYWORDS)
+_AI_PATTERN = _keyword_pattern(AI_KEYWORDS)
+_CREATIVE_PATTERN = _keyword_pattern(CREATIVE_KEYWORDS)
+_TECH_WORK_PATTERN = _keyword_pattern(TECH_WORK_KEYWORDS)
 
 
 def is_it_related(listing: Listing) -> bool:
@@ -37,6 +41,13 @@ def is_it_related(listing: Listing) -> bool:
 def is_mixed_related(listing: Listing) -> bool:
     """제목에 비IT 전문 분야(금융·경영·디자인 등)가 함께 보이는지. IT 판정과 겹치면 두 트랙 모두에 보낸다."""
     return bool(_MIXED_PATTERN.search(listing.title))
+
+
+def is_ai_creative(listing: Listing) -> bool:
+    """AI 도구로 영상·이미지·음악 같은 창작물을 만드는 공모인지 (제목 기준). IT도 융합도 아니다."""
+    title = listing.title.lower()
+    return bool(_AI_PATTERN.search(title) and _CREATIVE_PATTERN.search(title)
+                and not _TECH_WORK_PATTERN.search(title))
 
 
 def is_open(listing: Listing, today: date) -> bool:

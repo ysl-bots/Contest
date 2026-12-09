@@ -14,7 +14,7 @@ import logging
 from dataclasses import dataclass
 
 from .config import Settings
-from .filters import is_it_related, is_mixed_related
+from .filters import is_ai_creative, is_it_related, is_mixed_related
 from .llm import call_json, make_client
 from .models import Listing
 
@@ -167,6 +167,8 @@ class Classifier:
 
 
 def keyword_verdict(listing: Listing) -> Verdict:
+    if is_ai_creative(listing):  # 프롬프트의 AI_CREATIVE_RULE과 같은 기준
+        return Verdict(False, "키워드 규칙 (AI 창작)", "keyword")
     is_it = is_it_related(listing)
     return Verdict(is_it, "키워드 규칙", "keyword", both=is_it and is_mixed_related(listing))
 
