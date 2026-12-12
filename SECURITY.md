@@ -7,6 +7,7 @@
 |---|---|---|
 | `ISSUE_TOKEN` (PAT/App 토큰) | Actions secret | 발행 저장소 Issue 작성·잠금, 상호작용 제한(Administration) 조작 |
 | Claude API 액세스 토큰 | WIF로 job마다 발급 (GitHub OIDC → 단기 토큰, 저장소에 secret 없음) | 과금 남용. federation rule이 `main` 브랜치·이 저장소만 허용해야 함 |
+| `CLAUDE_CODE_OAUTH_TOKEN` (Claude 구독 토큰) | Actions secret, `claude-review.yml`만 사용 | 구독 한도 남용. 수명이 길어 회수 전까지 유효하므로, 노출되면 즉시 폐기하고 `claude setup-token`으로 재발급 |
 | 이 저장소 쓰기 권한 | 워크플로 `contents: write` | 코드·상태 변조, 악성 워크플로 실행 |
 | 발행 Issue 본문 | 구독자에게 알림 발송 | 피싱 링크·악성 콘텐츠 유포 |
 
