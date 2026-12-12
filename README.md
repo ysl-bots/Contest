@@ -30,6 +30,7 @@ Settings → Secrets and variables → Actions
 | Variable | `ANTHROPIC_SERVICE_ACCOUNT_ID` | ✅ | WIF 서비스 계정 ID (`svac_...`) |
 | Variable | `ANTHROPIC_WORKSPACE_ID` | ✅ | Claude API workspace ID (`wrkspc_...`) |
 | Secret | `ISSUE_TOKEN` | ✅ | fine-grained PAT (Permissions: `Issues: Read and write`, `Administration: Read and write` |
+| Secret | `CLAUDE_CODE_OAUTH_TOKEN` | 선택 | PR 자동 리뷰(`claude-review.yml`)용 Claude 구독 토큰. `claude setup-token`으로 발급. 없으면 리뷰 job만 실패 |
 | Variable | `ISSUE_REPO` | 선택 | IT 발행 저장소 (기본 `ysl-bots/Contest-Subscribe-IT`) |
 | Variable | `NON_IT_ISSUE_REPO` | 선택 | Non-IT 발행 저장소 (기본 `ysl-bots/Contest-Subscribe-Non-IT`) |
 | Variable | `VLM_MODEL` / `VLM_FALLBACK_MODEL` | 선택 | 추출 주·대체 모델 (기본 `claude-haiku-5-5`) |
