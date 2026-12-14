@@ -7191,17 +7191,11 @@
       "first_seen": "2026-12-14",
       "apply_end": "2026-12-15",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "369547",
-        "title": "해양안전 마일리지앱 서비스기획 공모전",
-        "url": "https://linkareer.com/activity/369547",
-        "host": "해양수산부",
-        "apply_end": "2026-12-15",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 9,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:369622": {
       "title": "제2회 모두의 보스 온라인 가요제",
@@ -7263,17 +7257,11 @@
       "first_seen": "2026-12-14",
       "apply_end": "2027-01-24",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "369701",
-        "title": "한국인공지능올림피아드 (KOAI) 2027",
-        "url": "https://linkareer.com/activity/369701",
-        "host": "한국정보기술진흥원",
-        "apply_end": "2027-01-24",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 9,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:369702": {
       "title": "2027년 SBS문화재단 극본공모",
@@ -7550,10 +7538,13 @@
       "host": "한국기술교육대학교 앵커사업단",
       "first_seen": "2026-12-14",
       "apply_end": "2027-01-02",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "370190",
@@ -7930,17 +7921,11 @@
       "first_seen": "2026-12-14",
       "apply_end": "2026-12-20",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "370690",
-        "title": "BAGELJAM : CAMPUS — 서울대학교 AI 게임잼",
-        "url": "https://linkareer.com/activity/370690",
-        "host": "베이글코드",
-        "apply_end": "2026-12-20",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 9,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:370691": {
       "title": "[오뚜기] 2027 컵라면 바닥 응원문구 공모전",
@@ -7984,17 +7969,11 @@
       "first_seen": "2026-12-14",
       "apply_end": "2027-01-01",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "370697",
-        "title": "[총상금 140만원!] AI 실무 역량도 쌓고 수상경력도 얻자! 2027년 AI 직무 실무 과제 경진대회",
-        "url": "https://linkareer.com/activity/370697",
-        "host": "우석대학교",
-        "apply_end": "2027-01-01",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 9,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:370704": {
       "title": "제85회 CRAMONG WINTER 디자인 공모전",
@@ -8344,17 +8323,11 @@
       "first_seen": "2026-12-14",
       "apply_end": "2026-12-17",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "370903",
-        "title": "ax해커톤 1기",
-        "url": "https://linkareer.com/activity/370903",
-        "host": "나무서원(홈그라운드247)",
-        "apply_end": "2026-12-17",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 9,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:370965": {
       "title": "「AI Co-Scientist Challenge Korea 2027」 대회",
@@ -8362,17 +8335,11 @@
       "first_seen": "2026-12-14",
       "apply_end": "2027-01-07",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "370965",
-        "title": "「AI Co-Scientist Challenge Korea 2027」 대회",
-        "url": "https://linkareer.com/activity/370965",
-        "host": "과학기술정보통신부",
-        "apply_end": "2027-01-07",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 9,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:371007": {
       "title": "[교육부] AI 온이음 DREAM 챌린지 - AI 경진대회",
@@ -8380,17 +8347,11 @@
       "first_seen": "2026-12-14",
       "apply_end": "2026-12-31",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "371007",
-        "title": "[교육부] AI 온이음 DREAM 챌린지 - AI 경진대회",
-        "url": "https://linkareer.com/activity/371007",
-        "host": "교육부",
-        "apply_end": "2026-12-31",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 9,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:371009": {
       "title": "[진도군] 2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
@@ -11406,19 +11367,8 @@
       "first_seen": "2026-12-14",
       "apply_end": "2026-12-20",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112815",
-        "title": "[한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112815",
-        "host": "한국원자력협력재단",
-        "apply_end": "2026-12-20",
-        "categories": [
-          "웹/모바일/IT"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:112817": {
       "title": "아르콘의 AI디어 어워즈",
