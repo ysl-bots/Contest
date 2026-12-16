@@ -2,33 +2,38 @@ import json
 from datetime import timedelta
 from types import SimpleNamespace
 
+from google.genai import types
+
 from contest_digest.config import Settings
 from contest_digest.extract import Extractor
 from contest_digest.models import Detail, Listing
 
 
-class FakeMessages:
-    """client.messages.create 대역. 문자열은 text 블록 응답, 예외는 raise, SimpleNamespace는 그대로 응답."""
+class FakeModels:
+    """client.models.generate_content 대역. 문자열은 정상 응답, 예외는 raise, GenerateContentResponse는 그대로 응답."""
 
     def __init__(self, outputs):
         self.outputs = list(outputs)
         self.requests = []
 
-    def create(self, **kwargs):
+    def generate_content(self, **kwargs):
         self.requests.append(kwargs)
         out = self.outputs.pop(0)
         if isinstance(out, Exception):
             raise out
-        if isinstance(out, SimpleNamespace):
+        if isinstance(out, types.GenerateContentResponse):
             return out
-        # Haiku 5.5는 thinking 블록이 text 앞에 올 수 있다
-        return SimpleNamespace(stop_reason="end_turn", stop_details=None,
-                               content=[SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=out)])
+        return response(out)
+
+
+def response(text, finish="STOP"):
+    return types.GenerateContentResponse.model_validate(
+        {"candidates": [{"finish_reason": finish, "content": {"role": "model", "parts": [{"text": text}]}}]})
 
 
 def fake_client(outputs):
-    msgs = FakeMessages(outputs)
-    return SimpleNamespace(messages=msgs), msgs
+    models = FakeModels(outputs)
+    return SimpleNamespace(models=models), models
 
 
 def good(today, **over):
@@ -66,13 +71,14 @@ def test_success_sends_schema_and_image(http, today):
     assert not c.needs_review and c.category == "AI/데이터"
     req = comp.requests[0]
     assert req["model"] == "main/model"
-    assert req["output_config"]["effort"] == "medium"
-    assert req["output_config"]["format"]["type"] == "json_schema"
-    assert req["output_config"]["format"]["schema"]["additionalProperties"] is False
-    assert "temperature" not in req  # Haiku 5.5에서 400
-    content = req["messages"][0]["content"]
-    assert content[0]["type"] == "image"  # 이미지가 텍스트보다 먼저
-    assert content[0]["source"]["type"] == "base64" and content[0]["source"]["media_type"] == "image/jpeg"
+    config = types.GenerateContentConfig.model_validate(req["config"])  # SDK가 받는 형식인지 함께 확인
+    assert config.thinking_config.thinking_level == types.ThinkingLevel.LOW
+    assert config.response_mime_type == "application/json"
+    assert config.response_json_schema["additionalProperties"] is False
+    assert config.temperature is None  # Gemini 3.8에서 지원 중단
+    parts = types.Content.model_validate(req["contents"][0]).parts
+    assert parts[0].inline_data.mime_type == "image/jpeg"  # 이미지가 텍스트보다 먼저
+    assert parts[0].inline_data.data.startswith(b"\xff\xd8")  # base64 문자열이 아닌 JPEG 원본 바이트
     assert c.source_url == "https://www.wevity.com/?ix=900001"  # URL은 수집 데이터로 고정
 
 
@@ -81,7 +87,7 @@ def test_retry_then_fallback(http, today):
     client, comp = fake_client([bad_date, "not json", good(today)])
     c = Extractor(settings(), http, client).extract(detail(today), today)
     assert [r["model"] for r in comp.requests] == ["main/model", "main/model", "fallback/model"]
-    assert "검증에 실패" in comp.requests[1]["messages"][0]["content"][-1]["text"]
+    assert "검증에 실패" in comp.requests[1]["contents"][0]["parts"][-1]["text"]
     assert not c.needs_review
 
 
@@ -103,13 +109,13 @@ def test_no_poster_is_not_review(http, today):
     client, comp = fake_client([good(today)])
     c = Extractor(settings(), http, client).extract(detail(today, posters=()), today)
     assert not c.needs_review
-    assert all(p["type"] == "text" for p in comp.requests[0]["messages"][0]["content"])
+    assert all("text" in p for p in comp.requests[0]["contents"][0]["parts"])
 
 
 def test_refusal_and_truncation_go_to_next_model(http, today):
-    refusal = SimpleNamespace(stop_reason="refusal", stop_details=SimpleNamespace(category="general_harms"), content=[])
-    cut = SimpleNamespace(stop_reason="max_tokens", stop_details=None, content=[SimpleNamespace(type="text", text="{")])
-    client, comp = fake_client([refusal, cut, good(today)])
+    blocked = types.GenerateContentResponse.model_validate({"prompt_feedback": {"block_reason": "SAFETY"}})
+    cut = response("{", "MAX_TOKENS")
+    client, comp = fake_client([blocked, cut, good(today)])
     c = Extractor(settings(), http, client).extract(detail(today), today)
     assert [r["model"] for r in comp.requests] == ["main/model", "main/model", "fallback/model"]
     assert not c.needs_review

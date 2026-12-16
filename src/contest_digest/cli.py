@@ -38,7 +38,7 @@ def _use_llm(args, settings: Settings) -> bool:
     if args.no_llm:
         return False
     if not has_credentials():
-        logging.warning("Claude API 자격 증명 없음 (WIF 환경변수·ANTHROPIC_API_KEY·ANTHROPIC_PROFILE) "
+        logging.warning("Gemini API 키 없음 (GEMINI_API_KEY) "
                         "→ LLM 없이 키워드 분류·메타데이터만 사용")
         return False
     return True
@@ -125,11 +125,11 @@ def cmd_run(args, settings: Settings) -> int:
 
 
 def cmd_check_model(args, settings: Settings) -> int:
-    """자격 증명으로 Models API를 호출해 인증과 설정된 모델 ID를 확인한다 (토큰 과금 없음)."""
-    import anthropic
+    """API 키로 Models API를 호출해 인증과 설정된 모델 ID를 확인한다 (토큰 과금 없음)."""
+    from google.genai import errors
 
     if not has_credentials():
-        print("✗ Claude API 자격 증명 없음 (WIF 환경변수·ANTHROPIC_API_KEY·ANTHROPIC_PROFILE)")
+        print("✗ Gemini API 키 없음 (GEMINI_API_KEY)")
         return 1
     client = make_client()
     roles = [("VLM", settings.vlm_model, settings.vlm_effort),
@@ -139,13 +139,13 @@ def cmd_check_model(args, settings: Settings) -> int:
     ok = True
     for role, model, effort in roles:
         try:
-            m = client.models.retrieve(model)
-        except anthropic.NotFoundError:
-            print(f"✗ [{role}] {model}: 모델 없음")
-            ok = False
-            continue
-        except anthropic.AuthenticationError as exc:
-            print(f"✗ 인증 실패: {exc}")
+            m = client.models.get(model=model)
+        except errors.ClientError as exc:
+            if exc.code == 404:
+                print(f"✗ [{role}] {model}: 모델 없음")
+                ok = False
+                continue
+            print(f"✗ 요청 실패 (API 키·권한 확인): {exc}")  # 잘못된 키는 400, 권한 문제는 401·403
             return 1
         print(f"✓ [{role}] {model} ({m.display_name}) effort={effort}")
     return 0 if ok else 1
@@ -172,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--dry-run", action="store_true", help="Issue 생성·상태 저장 없이 마크다운만 출력")
     p_run.add_argument("--no-llm", action="store_true", help="VLM 없이 메타데이터만 사용")
     p_run.add_argument("--max-items", type=int, help="트랙별 처리 상한")
-    sub.add_parser("check-model", help="Claude API 인증과 설정된 모델 ID 확인 (과금 없음)")
+    sub.add_parser("check-model", help="Gemini API 인증과 설정된 모델 ID 확인 (과금 없음)")
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,

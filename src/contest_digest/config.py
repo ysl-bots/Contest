@@ -20,7 +20,7 @@ def _env(name: str, default: str) -> str:
     return value or default
 
 
-# Claude API 자격 증명이 없거나 분류 모델이 모두 실패했을 때 쓰는 대체 규칙.
+# Gemini API 키가 없거나 분류 모델이 모두 실패했을 때 쓰는 대체 규칙.
 # IT·데이터·AI 판단용 제목 키워드. 영문은 단어 경계로, 한글은 부분 문자열로 매칭한다
 IT_KEYWORDS = [
     "ai", "data", "hackathon", "sw", "software", "app", "web", "it", "ict", "iot", "llm",
@@ -63,16 +63,16 @@ NON_IT_CATEGORIES = {"기획/마케팅", "디자인/영상", "문학/글쓰기",
 
 @dataclass
 class Settings:
-    # Claude 모델 ID와 effort(low/medium/high/xhigh/max). effort가 thinking 깊이와 비용을 정한다
-    vlm_model: str = field(default_factory=lambda: _env("VLM_MODEL", "claude-haiku-5-5"))
-    vlm_fallback_model: str = field(default_factory=lambda: _env("VLM_FALLBACK_MODEL", "claude-haiku-5-5"))
-    vlm_effort: str = field(default_factory=lambda: _env("VLM_EFFORT", "medium"))
+    # Gemini 모델 ID와 effort(thinking_level: low/medium/high). effort가 thinking 깊이와 비용을 정한다
+    vlm_model: str = field(default_factory=lambda: _env("VLM_MODEL", "gemini-3.8-flash"))
+    vlm_fallback_model: str = field(default_factory=lambda: _env("VLM_FALLBACK_MODEL", "gemini-3.8-flash"))
+    vlm_effort: str = field(default_factory=lambda: _env("VLM_EFFORT", "low"))
     # 1차 결정 모델: 목록 배치를 it / non_it / unsure로 빠르게 가른다
-    classifier_model: str = field(default_factory=lambda: _env("CLASSIFIER_MODEL", "claude-haiku-5-5"))
+    classifier_model: str = field(default_factory=lambda: _env("CLASSIFIER_MODEL", "gemini-3.8-flash"))
     classifier_effort: str = field(default_factory=lambda: _env("CLASSIFIER_EFFORT", "low"))
     # 2차 LLM: 1차가 unsure로 두었거나 실패한 건만 다시 판정한다
-    classifier_fallback_model: str = field(default_factory=lambda: _env("CLASSIFIER_FALLBACK_MODEL", "claude-haiku-5-5"))
-    classifier_fallback_effort: str = field(default_factory=lambda: _env("CLASSIFIER_FALLBACK_EFFORT", "medium"))
+    classifier_fallback_model: str = field(default_factory=lambda: _env("CLASSIFIER_FALLBACK_MODEL", "gemini-3.8-flash"))
+    classifier_fallback_effort: str = field(default_factory=lambda: _env("CLASSIFIER_FALLBACK_EFFORT", "low"))
     classify_batch: int = field(default_factory=lambda: int(_env("CLASSIFY_BATCH", "40")))
     max_items: int = field(default_factory=lambda: int(_env("MAX_ITEMS", "50")))
     max_posters: int = field(default_factory=lambda: int(_env("MAX_POSTERS", "2")))

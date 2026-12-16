@@ -32,7 +32,7 @@ def make(outputs, batch=40):
 
 
 def sent_text(req):
-    return req["messages"][0]["content"][0]["text"]
+    return req["contents"][0]["parts"][0]["text"]
 
 
 def test_confident_decisions_skip_llm():
@@ -42,8 +42,8 @@ def test_confident_decisions_skip_llm():
     assert not out["wevity:2"].is_it
     assert len(msgs.requests) == 1  # 2차 호출 없음
     req = msgs.requests[0]
-    assert req["model"] == "decider" and req["output_config"]["effort"] == "low"
-    item = req["output_config"]["format"]["schema"]["properties"]["results"]["items"]
+    assert req["model"] == "decider" and req["config"]["thinking_config"]["thinking_level"] == "LOW"
+    item = req["config"]["response_json_schema"]["properties"]["results"]["items"]
     assert item["properties"]["decision"]["enum"] == ["it", "non_it", "unsure"]
 
 
@@ -58,7 +58,7 @@ def test_unsure_and_missing_go_to_llm_then_keyword():
     assert out["wevity:3"].is_it is False and out["wevity:3"].by == "keyword"
     assert out["wevity:4"].by == "decider@low"
     second = msgs.requests[1]
-    assert second["model"] == "llm" and second["output_config"]["effort"] == "medium"
+    assert second["model"] == "llm" and second["config"]["thinking_config"]["thinking_level"] == "MEDIUM"
     assert "창업 IR" in sent_text(second) and "AI 해커톤" not in sent_text(second)
 
 

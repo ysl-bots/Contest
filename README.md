@@ -9,7 +9,7 @@
 ## 동작 방식
 ```
 [classify job]  collect(위비티·링커리어 전체 분야) → dedupe(마감·처리 이력·소스 간 같은 공모전: 제목 유사도+주최+마감)
-                → classify(Claude Haiku 결정 모델로 IT 판정, 애매한 건만 LLM 재판정)
+                → classify(Gemini Flash 결정 모델로 IT 판정, 애매한 건만 LLM 재판정)
                 → 신규 건을 트랙(IT/Non-IT)별 대기열(pending)에 저장 → state.json 커밋
 
 [publish-it]    IT 대기열 마감순 최대 50건 → fetch(상세·포스터) → extract(VLM) → validate
@@ -25,28 +25,21 @@ Settings → Secrets and variables → Actions
 
 | 종류 | 이름 | 필수 | 설명 |
 |---|---|---|---|
-| Variable | `ANTHROPIC_ORGANIZATION_ID` | ✅ | Claude Console 조직 ID. 아래 4개가 없으면 LLM 없이 키워드 분류·메타데이터만 게시 |
-| Variable | `ANTHROPIC_FEDERATION_RULE_ID` | ✅ | WIF federation rule ID (`fdrl_...`) |
-| Variable | `ANTHROPIC_SERVICE_ACCOUNT_ID` | ✅ | WIF 서비스 계정 ID (`svac_...`) |
-| Variable | `ANTHROPIC_WORKSPACE_ID` | ✅ | Claude API workspace ID (`wrkspc_...`) |
+| Secret | `GEMINI_API_KEY` | ✅ | Gemini API 키. 없으면 LLM 없이 키워드 분류·메타데이터만 게시 |
 | Secret | `ISSUE_TOKEN` | ✅ | fine-grained PAT (Permissions: `Issues: Read and write`, `Administration: Read and write` |
 | Variable | `ISSUE_REPO` | 선택 | IT 발행 저장소 (기본 `ysl-bots/Contest-Subscribe-IT`) |
 | Variable | `NON_IT_ISSUE_REPO` | 선택 | Non-IT 발행 저장소 (기본 `ysl-bots/Contest-Subscribe-Non-IT`) |
-| Variable | `VLM_MODEL` / `VLM_FALLBACK_MODEL` | 선택 | 추출 주·대체 모델 (기본 `claude-haiku-5-5`) |
-| Variable | `VLM_EFFORT` | 선택 | 추출 effort (기본 `medium`) |
-| Variable | `CLASSIFIER_MODEL` / `CLASSIFIER_EFFORT` | 선택 | IT 분류 1차 결정 모델 (기본 `claude-haiku-5-5` / `low`) |
-| Variable | `CLASSIFIER_FALLBACK_MODEL` / `CLASSIFIER_FALLBACK_EFFORT` | 선택 | 1차가 unsure·실패한 건 2차 분류 LLM (기본 `claude-haiku-5-5` / `medium`) |
+| Variable | `VLM_MODEL` / `VLM_FALLBACK_MODEL` | 선택 | 추출 주·대체 모델 (기본 `gemini-3.8-flash`) |
+| Variable | `VLM_EFFORT` | 선택 | 추출 effort (기본 `low`) |
+| Variable | `CLASSIFIER_MODEL` / `CLASSIFIER_EFFORT` | 선택 | IT 분류 1차 결정 모델 (기본 `gemini-3.8-flash` / `low`) |
+| Variable | `CLASSIFIER_FALLBACK_MODEL` / `CLASSIFIER_FALLBACK_EFFORT` | 선택 | 1차가 unsure·실패한 건 2차 분류 LLM (기본 `gemini-3.8-flash` / `low`) |
 
 Settings → Actions → General → Workflow permissions는 **Read and write**여야 처리 이력을 커밋할 수 있습니다.
 
-### Claude API 연결 (Workload Identity Federation)
-API 키 secret 없이 GitHub Actions OIDC 토큰으로 인증합니다. fork해서 쓰려면 자기 Claude Console에서 연결하고 위 `ANTHROPIC_*` Variables만 바꾸면 됩니다.
-1. Claude Console → [Workload identity](https://platform.claude.com/keys/workload-identity) → **Connect workload** → **GitHub Actions**
-2. Federation rule: Subject `repo:<owner>/<repo>:ref:refs/heads/main`, Audience `https://api.anthropic.com`, claim 조건 `repository_owner=<owner>`·`ref=refs/heads/main`, Workspace는 하나만 선택
-3. 생성된 rule·서비스 계정·workspace ID와 조직 ID를 Variables에 넣습니다. 서비스 계정이 그 workspace의 멤버여야 합니다.
-4. Actions → weekly-digest를 `dry_run`으로 실행해 확인합니다. 인증 실패 사유는 Console의 Workload identity → history 탭에 나옵니다.
-
-워크플로는 `scripts/gha-anthropic-oidc.sh`로 GitHub OIDC 토큰(약 5분 만료)을 3분마다 갱신해 긴 추출 job에서도 인증이 유지됩니다.
+### Gemini API 연결
+1. [Google AI Studio](https://aistudio.google.com/apikey)에서 API 키를 만듭니다.
+2. `gh secret set GEMINI_API_KEY -R <owner>/<repo>`를 실행하고 프롬프트에 키를 붙여넣습니다.
+3. Actions → weekly-digest를 `dry_run`으로 실행해 확인합니다.
 
 ## 수동 실행
 Actions → **weekly-digest** → Run workflow
@@ -56,7 +49,7 @@ Actions → **weekly-digest** → Run workflow
 ## 로컬 실행
 ```bash
 pip install -e ".[dev]"
-ant auth login && export ANTHROPIC_PROFILE=default         # LLM을 쓸 때 (또는 ANTHROPIC_API_KEY 설정)
+export GEMINI_API_KEY=...                                # LLM을 쓸 때
 pytest -q                                                # 오프라인 단위 테스트
 python -m contest_digest run --dry-run --offline         # fixture로 실행 (분류 + IT·Non-IT 둘 다)
 python -m contest_digest classify                        # 수집·분류만 하고 대기열 저장
@@ -64,7 +57,7 @@ python -m contest_digest run --track it --no-classify    # 저장된 IT 대기�
 python -m contest_digest run --dry-run --no-llm          # 실제 소스, LLM 없이
 python -m contest_digest -v run --dry-run --max-items 3  # 분류 판정 근거(모델·사유)까지 로그로 확인
 python -m contest_digest collect --sources wevity        # 목록 수집 결과만
-python -m contest_digest check-model                     # Claude API 인증·모델 ID 확인 (과금 없음)
+python -m contest_digest check-model                     # Gemini API 인증·모델 ID 확인 (과금 없음)
 ```
 
 ## 구독자 메일 오염 방지
