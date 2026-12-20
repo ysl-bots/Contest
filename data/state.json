@@ -8031,17 +8031,11 @@
       "first_seen": "2026-12-21",
       "apply_end": "2027-01-31",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "371144",
-        "title": "첫선 — 제1회 AI 창작·메이커 등단전",
-        "url": "https://linkareer.com/activity/371144",
-        "host": "첫선 by 실속플러스",
-        "apply_end": "2027-01-31",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 10,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:371146": {
       "title": "CICA 미술관 국제전 “Text-ure 2027” 공모",
@@ -8247,17 +8241,11 @@
       "first_seen": "2026-12-21",
       "apply_end": "2027-01-22",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "371394",
-        "title": "[키움증권] 제 1회 AI 트레이딩 에이전트 해커톤 참가자 모집",
-        "url": "https://linkareer.com/activity/371394",
-        "host": "키움증권",
-        "apply_end": "2027-01-22",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 10,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:371446": {
       "title": "한솔제지 제9회 인스퍼 어워드 (9th INSPER Awards)",
@@ -8589,17 +8577,11 @@
       "first_seen": "2026-12-21",
       "apply_end": "2027-01-10",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "371727",
-        "title": "제 1회 에임무비 AI 영화 공모전",
-        "url": "https://linkareer.com/activity/371727",
-        "host": "에임무비",
-        "apply_end": "2027-01-10",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 10,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:371728": {
       "title": "『수필가』 2027년 봄호 신인등단 작품 공모전",
@@ -8696,10 +8678,13 @@
       "host": "강원국제개발협력센터",
       "first_seen": "2026-12-21",
       "apply_end": "2027-01-17",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "371896",
@@ -8716,17 +8701,11 @@
       "first_seen": "2026-12-21",
       "apply_end": "2026-12-31",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "371932",
-        "title": "[환경재단] 함께 쓰는 기후 웹소설 이벤트",
-        "url": "https://linkareer.com/activity/371932",
-        "host": "환경재단",
-        "apply_end": "2026-12-31",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 10,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:371935": {
       "title": "[동우농산/그린너트] 팔로워 0명도 OK! 숏폼 크리에이터 모집",
@@ -8859,10 +8838,13 @@
       "host": "주식회사 어크로스",
       "first_seen": "2026-12-21",
       "apply_end": "2027-01-11",
-      "it": true,
+      "it": false,
       "status": "pending",
       "issue": null,
-      "both": true,
+      "moved": true,
+      "sent_in": [
+        "it"
+      ],
       "listing": {
         "source": "linkareer",
         "id": "371996",
@@ -8969,17 +8951,11 @@
       "first_seen": "2026-12-21",
       "apply_end": "2027-02-25",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "372077",
-        "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
-        "url": "https://linkareer.com/activity/372077",
-        "host": "컴투스",
-        "apply_end": "2027-02-25",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 10,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:372078": {
       "title": "2027 YRE '청소년 환경 리포터' 한국 콘테스트",
@@ -9149,17 +9125,11 @@
       "first_seen": "2026-12-21",
       "apply_end": "2027-01-08",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "372187",
-        "title": "DEEPX NPU Physical AI Challenge 2027 (Make it Real)",
-        "url": "https://linkareer.com/activity/372187",
-        "host": "(주)딥엑스",
-        "apply_end": "2027-01-08",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 10,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:372188": {
       "title": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전",
@@ -12298,21 +12268,13 @@
       "title": "한국AI융합사회복지평생교육협회 자원봉사자(경기북부) 모집",
       "host": "한국AI융합사회복지평생교육협회",
       "first_seen": "2026-12-21",
-      "apply_end": "2027-02-01",
+      "apply_end": "2027-01-31",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "112929",
-        "title": "한국AI융합사회복지평생교육협회 자원봉사자(경기북부) 모집",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112929",
-        "host": "한국AI융합사회복지평생교육협회",
-        "apply_end": "2027-02-01",
-        "categories": [
-          "봉사활동"
-        ]
-      }
+      "status": "sent",
+      "issue": 10,
+      "sent_in": [
+        "it"
+      ]
     },
     "wevity:112930": {
       "title": "World ARTFESTA 2027 아트링커 7기 모집",
