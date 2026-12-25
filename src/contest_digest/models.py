@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -59,8 +60,10 @@ class Extraction(BaseModel):
     eligibility: str | None = None
     team_size: str | None = None
     submission: str | None = None
-    # 단발성 경진대회·공모전이고 수상·상금 등 보상이 있는가. 서포터즈·기자단·참여자 모집 등은 false
+    # 단발성 경진대회·공모전인가. 서포터즈·기자단·참여자 모집 등은 false
     is_competition: bool = True
+    # cash(상금·상품권 등) · goods(고가 경품) · undecided(상금 미정) · none(상장뿐이거나 보상 없음). None은 판정 전
+    reward: Literal["cash", "goods", "undecided", "none"] | None = None
     # 상세·포스터를 보고 판단한 IT·데이터·AI 여부. 목록 메타데이터만으로 한 classify 판정을 보정한다
     is_it: bool | None = None
 
@@ -73,3 +76,9 @@ class Contest(Extraction):
     poster_urls: list[str] = Field(default_factory=list)
     needs_review: bool = False
     review_reasons: list[str] = Field(default_factory=list)
+    extraction_failed: bool = False  # VLM 호출이 모두 실패해 메타데이터만 있는 상태
+
+    @property
+    def is_listed(self) -> bool:
+        """본문 상단에 실을 공모전인가. 아니면 접힌 토글로 보낸다."""
+        return self.is_competition and self.reward != "none"

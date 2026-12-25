@@ -10,11 +10,13 @@ from pathlib import Path
 import sys
 
 from .config import TRACKS, Settings, today_kst
+from .extract import Extractor
 from .http import HttpClient
 from .llm import has_credentials, make_client
 from .offline import FixtureHttp
 from .pipeline import classify_new, collect, process, save_marks
-from .publish import create_issue, lock_issue, renew_interaction_limit
+from .publish import create_issue, get_issue, lock_issue, renew_interaction_limit, update_issue
+from .refresh import refresh
 from .sources import SOURCES
 from .state import State
 
@@ -34,11 +36,19 @@ def cmd_collect(args, settings: Settings) -> int:
     return 1 if failures and not listings else 0
 
 
+def _missing_credentials(args) -> bool:
+    """발행·상태 저장을 하는 실행인데 API 키가 없는가. 메타데이터만으로 조용히 발행되는 것을 막는다."""
+    if args.no_llm or getattr(args, "dry_run", False) or has_credentials():
+        return False
+    logging.error("Gemini API 키 없음 (GEMINI_API_KEY) → 중단. LLM 없이 실행하려면 --no-llm을 지정하세요")
+    return True
+
+
 def _use_llm(args, settings: Settings) -> bool:
     if args.no_llm:
         return False
     if not has_credentials():
-        logging.warning("Claude API 자격 증명 없음 (WIF 환경변수·ANTHROPIC_API_KEY·ANTHROPIC_PROFILE) "
+        logging.warning("Gemini API 키 없음 (GEMINI_API_KEY) "
                         "→ LLM 없이 키워드 분류·메타데이터만 사용")
         return False
     return True
@@ -86,6 +96,8 @@ def _save(state: State, settings: Settings, today) -> None:
 
 def cmd_classify(args, settings: Settings) -> int:
     """수집·분류만 하고 상태를 저장한다. 발행은 트랙별 run --no-classify가 맡는다."""
+    if _missing_credentials(args):
+        return 1
     today = today_kst().date()
     state = State.load(settings.state_path)
     if not _classify(args, settings, _http(args, settings), state, today, _use_llm(args, settings)):
@@ -95,6 +107,8 @@ def cmd_classify(args, settings: Settings) -> int:
 
 
 def cmd_run(args, settings: Settings) -> int:
+    if _missing_credentials(args):
+        return 1
     if args.max_items is not None:
         settings.max_items = args.max_items
     use_llm = _use_llm(args, settings)
@@ -105,9 +119,16 @@ def cmd_run(args, settings: Settings) -> int:
         if not args.dry_run:
             return 1
 
+    code = 0
     tracks = list(TRACKS) if args.track == "all" else [args.track]
     for track in tracks:
         result = process(settings, http, state, today, track, use_llm=use_llm)
+        if result.failed:
+            logging.warning("[%s] VLM 추출 실패 %d/%d건 → 다음 실행으로 이월", track, result.failed, result.attempted)
+            if result.failed == result.attempted:
+                logging.error("[%s] VLM 추출이 모두 실패해 발행하지 않음", track)
+                code = 1
+                continue
         if args.dry_run:
             print(f"# {result.title}\n")
             print(result.body)
@@ -119,17 +140,43 @@ def cmd_run(args, settings: Settings) -> int:
         save_marks(state, result, today, issue)
     if args.dry_run:
         logging.info("dry-run: Issue 생성·상태 저장 생략")
-        return 0
+        return code
     _save(state, settings, today)
+    return code
+
+
+def cmd_refresh(args, settings: Settings) -> int:
+    """이미 발행한 Issue를 VLM으로 다시 추출해 본문을 고친다."""
+    issues = {t: n for t, n in (("it", args.it_issue), ("non-it", args.non_it_issue)) if n}
+    if not issues or not has_credentials():
+        logging.error("Issue 번호(--it-issue·--non-it-issue)와 GEMINI_API_KEY가 필요합니다")
+        return 1
+    state = State.load(settings.state_path)
+    published = {t: get_issue(settings.github_token, settings.repo_for(t), n) for t, n in issues.items()}
+    http = _http(args, settings)
+    result = refresh(settings, http, state, published, Extractor(settings, http))
+    logging.info("재추출 %d건, 실패 %d건", result.attempted, result.failed)
+    if result.failed == result.attempted:
+        logging.error("모두 실패해 Issue를 고치지 않음")
+        return 1
+    for track, body in result.bodies.items():
+        if args.dry_run:
+            print(f"# {settings.repo_for(track)}#{issues[track]}\n\n{body}\n")
+        else:
+            update_issue(settings.github_token, settings.repo_for(track), issues[track], body)
+            logging.info("%s Issue #%d 본문 수정", settings.repo_for(track), issues[track])
+    if not args.dry_run:
+        result.apply(state, issues)
+        state.save(settings.state_path, today_kst().date())
     return 0
 
 
 def cmd_check_model(args, settings: Settings) -> int:
-    """자격 증명으로 Models API를 호출해 인증과 설정된 모델 ID를 확인한다 (토큰 과금 없음)."""
-    import anthropic
+    """API 키로 Models API를 호출해 인증과 설정된 모델 ID를 확인한다 (토큰 과금 없음)."""
+    from google.genai import errors
 
     if not has_credentials():
-        print("✗ Claude API 자격 증명 없음 (WIF 환경변수·ANTHROPIC_API_KEY·ANTHROPIC_PROFILE)")
+        print("✗ Gemini API 키 없음 (GEMINI_API_KEY)")
         return 1
     client = make_client()
     roles = [("VLM", settings.vlm_model, settings.vlm_effort),
@@ -139,13 +186,13 @@ def cmd_check_model(args, settings: Settings) -> int:
     ok = True
     for role, model, effort in roles:
         try:
-            m = client.models.retrieve(model)
-        except anthropic.NotFoundError:
-            print(f"✗ [{role}] {model}: 모델 없음")
-            ok = False
-            continue
-        except anthropic.AuthenticationError as exc:
-            print(f"✗ 인증 실패: {exc}")
+            m = client.models.get(model=model)
+        except errors.ClientError as exc:
+            if exc.code == 404:
+                print(f"✗ [{role}] {model}: 모델 없음")
+                ok = False
+                continue
+            print(f"✗ 요청 실패 (API 키·권한 확인): {exc}")  # 잘못된 키는 400, 권한 문제는 401·403
             return 1
         print(f"✓ [{role}] {model} ({m.display_name}) effort={effort}")
     return 0 if ok else 1
@@ -172,11 +219,17 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--dry-run", action="store_true", help="Issue 생성·상태 저장 없이 마크다운만 출력")
     p_run.add_argument("--no-llm", action="store_true", help="VLM 없이 메타데이터만 사용")
     p_run.add_argument("--max-items", type=int, help="트랙별 처리 상한")
-    sub.add_parser("check-model", help="Claude API 인증과 설정된 모델 ID 확인 (과금 없음)")
+    p_refresh = sub.add_parser("refresh", help="이미 발행한 Issue를 다시 추출해 본문 수정")
+    p_refresh.add_argument("--it-issue", type=int, help="IT 발행 저장소의 Issue 번호")
+    p_refresh.add_argument("--non-it-issue", type=int, help="Non-IT 발행 저장소의 Issue 번호")
+    p_refresh.add_argument("--dry-run", action="store_true", help="Issue·상태를 바꾸지 않고 결과만 출력")
+    p_refresh.set_defaults(offline=False)
+    sub.add_parser("check-model", help="Gemini API 인증과 설정된 모델 ID 확인 (과금 없음)")
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(levelname)s %(name)s: %(message)s", stream=sys.stderr)
     settings = Settings()
-    handlers = {"collect": cmd_collect, "classify": cmd_classify, "run": cmd_run, "check-model": cmd_check_model}
+    handlers = {"collect": cmd_collect, "classify": cmd_classify, "run": cmd_run, "refresh": cmd_refresh,
+                "check-model": cmd_check_model}
     return handlers[args.cmd](args, settings)

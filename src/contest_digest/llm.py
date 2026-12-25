@@ -1,8 +1,7 @@
-"""Claude API JSON 출력 호출 공통부.
+"""Gemini API JSON 출력 호출 공통부.
 
-structured outputs(`output_config.format`)로 스키마에 맞는 JSON만 받는다. 결과는 호출부에서 다시 검증한다.
-인증은 SDK가 환경에서 찾는다: GitHub Actions에서는 Workload Identity Federation(OIDC),
-로컬에서는 `ANTHROPIC_API_KEY` 또는 `ant auth login` 프로필.
+structured outputs(`response_json_schema`)로 스키마에 맞는 JSON만 받는다. 결과는 호출부에서 다시 검증한다.
+인증은 `GEMINI_API_KEY` 환경변수 하나만 쓴다 (GitHub Actions에서는 같은 이름의 secret).
 """
 
 from __future__ import annotations
@@ -10,44 +9,55 @@ from __future__ import annotations
 import json
 import os
 
-# SDK가 Workload Identity Federation을 켜는 조건 (셋 다 있어야 함)
-_WIF_VARS = ("ANTHROPIC_FEDERATION_RULE_ID", "ANTHROPIC_ORGANIZATION_ID")
-_WIF_TOKEN_VARS = ("ANTHROPIC_IDENTITY_TOKEN_FILE", "ANTHROPIC_IDENTITY_TOKEN")
+_TIMEOUT_MS = 180_000
+_ATTEMPTS = 3  # SDK는 기본으로 재시도하지 않으므로 429·5xx 재시도를 직접 켠다
 
 
 class LLMError(RuntimeError):
     """모델이 거절했거나 출력이 잘려 JSON을 얻지 못함."""
 
 
+def _api_key() -> str:
+    return os.environ.get("GEMINI_API_KEY", "").strip()
+
+
 def has_credentials() -> bool:
-    """Claude API 자격 증명이 환경에 있는지. 없으면 LLM 없이 키워드·메타데이터 경로로 간다."""
-    env = os.environ
-    if any(env.get(k) for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE")):
-        return True
-    return all(env.get(k) for k in _WIF_VARS) and any(env.get(k) for k in _WIF_TOKEN_VARS)
+    """Gemini API 키가 환경에 있는지. 없으면 LLM 없이 키워드·메타데이터 경로로 간다."""
+    return bool(_api_key())
 
 
 def make_client():
-    import anthropic
+    from google import genai
+    from google.genai import types
 
-    return anthropic.Anthropic()
-
-
-def call_json(client, model: str, effort: str, content: list[dict], schema: dict, max_tokens: int = 16000) -> dict:
-    # Haiku 5.5는 thinking이 기본으로 켜져 있어 응답이 thinking 블록으로 시작할 수 있다. text 블록만 읽는다.
-    # temperature 등 샘플링 파라미터는 Haiku 5.5에서 400이므로 보내지 않는다.
-    resp = client.messages.create(
-        model=model,
-        max_tokens=max_tokens,
-        output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
-        messages=[{"role": "user", "content": content}],
+    # 키를 직접 넘긴다. SDK에 맡기면 GOOGLE_API_KEY가 GEMINI_API_KEY보다 우선한다
+    return genai.Client(
+        api_key=_api_key(),
+        http_options=types.HttpOptions(timeout=_TIMEOUT_MS, retry_options=types.HttpRetryOptions(attempts=_ATTEMPTS)),
     )
-    if resp.stop_reason == "refusal":
-        category = getattr(resp.stop_details, "category", None)
-        raise LLMError(f"모델이 응답을 거절함 (category={category})")
-    if resp.stop_reason == "max_tokens":
-        raise LLMError(f"max_tokens({max_tokens}) 도달로 출력이 잘림")
-    text = next((b.text for b in resp.content if b.type == "text"), None)
-    if text is None:
-        raise LLMError(f"text 블록 없음 (stop_reason={resp.stop_reason})")
-    return json.loads(text)
+
+
+def call_json(client, model: str, effort: str, parts: list[dict], schema: dict, max_tokens: int = 16000) -> dict:
+    # max_output_tokens에는 thinking 토큰도 포함된다.
+    # temperature 등 샘플링 파라미터는 Gemini 3.8에서 지원 중단이므로 보내지 않는다.
+    resp = client.models.generate_content(
+        model=model,
+        contents=[{"role": "user", "parts": parts}],
+        config={
+            "max_output_tokens": max_tokens,
+            "thinking_config": {"thinking_level": effort.upper()},
+            "response_mime_type": "application/json",
+            "response_json_schema": schema,
+        },
+    )
+    if not resp.candidates:  # 프롬프트 자체가 차단되면 후보가 없다
+        reason = getattr(resp.prompt_feedback, "block_reason", None)
+        raise LLMError(f"모델이 응답을 거절함 (block_reason={reason})")
+    finish = resp.candidates[0].finish_reason
+    if finish == "MAX_TOKENS":
+        raise LLMError(f"max_output_tokens({max_tokens}) 도달로 출력이 잘림")
+    if finish != "STOP":  # SAFETY, RECITATION, PROHIBITED_CONTENT 등
+        raise LLMError(f"비정상 종료 (finish_reason={finish})")
+    if not resp.text:
+        raise LLMError("text 응답 없음")
+    return json.loads(resp.text)

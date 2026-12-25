@@ -194,7 +194,7 @@ def test_non_it_track_drops_non_competitions(http, today):
     assert [c.key for c in r.contests] == ["wevity:900002"]
     assert {it.key for it in r.excluded} == {"wevity:9", "wevity:900003"}
     toggle = r.body[r.body.index("<details>"):]
-    assert "공모전이 아닌 모집 2건" in toggle and "서포터즈 3기" in toggle and "슬로건" in toggle
+    assert "공모전이 아닌 모집 · 현금성 보상 없음 2건" in toggle and "서포터즈 3기" in toggle and "슬로건" in toggle
     assert r.body.index("스마트시티") < r.body.index("<details>") < r.body.index("---")
 
     # IT 트랙에도 같은 기준 적용

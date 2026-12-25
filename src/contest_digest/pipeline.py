@@ -59,6 +59,8 @@ class RunResult:
     marks: list[Mark] = field(default_factory=list)
     title: str = ""
     body: str = ""
+    attempted: int = 0  # VLM 추출을 시도한 건수
+    failed: int = 0  # 그중 모두 실패해 다음 실행으로 넘긴 건수
 
     @property
     def deferred(self) -> int:
@@ -177,6 +179,12 @@ def process(settings: Settings, http: HttpClient, state: State, today: date, tra
             result.marks.append(Mark(listing, is_it, end))
             continue
         contest = extractor.extract(detail, today) if extractor else metadata_only(detail)
+        result.attempted += 1
+        if contest.extraction_failed:
+            # 공모전 여부·보상을 확인하지 못했으므로 싣지 않고 다음 실행에서 재시도한다
+            result.failed += 1
+            result.marks.append(Mark(listing, is_it, end, PENDING))
+            continue
         both = state.is_both(listing.key)
         if not both and not state.was_moved(listing.key) and _detail_says_other_track(contest, is_it):
             if not is_it or contest.is_it:
@@ -188,9 +196,9 @@ def process(settings: Settings, http: HttpClient, state: State, today: date, tra
                 log.info("%s 트랙 이동 (%s → %s): %s", listing.key, track, "non-it" if is_it else "it", listing.title[:40])
                 result.marks.append(Mark(listing, not is_it, end, PENDING, moved=True))
                 continue
-        if not contest.is_competition:
-            # 상세를 보고 단발성 대회·보상 기준에 맞지 않는 모집으로 드러난 경우
-            log.info("%s 공모전 아님으로 제외: %s", listing.key, listing.title[:40])
+        if not contest.is_listed:
+            # 상세를 보고 단발성 대회·현금성 보상 기준에 맞지 않는 모집으로 드러난 경우
+            log.info("%s 공모전 아님·현금성 보상 없음으로 제외: %s", listing.key, listing.title[:40])
             result.excluded.append(listing)
             result.marks.append(Mark(listing, is_it, end))
             continue

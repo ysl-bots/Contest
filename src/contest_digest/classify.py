@@ -1,7 +1,7 @@
 """classify 단계: 전체 공모전 중 IT·데이터·AI 주제만 고른다.
 
-1차: 결정 모델(Claude Haiku, effort low)이 목록을 배치로 받아 건별로 it / non_it / unsure를 정한다.
-2차: 1차가 unsure로 두었거나 호출이 실패한 건만 LLM(effort medium)에 배치로 다시 묻는다.
+1차: 결정 모델(Gemini Flash, effort low)이 목록을 배치로 받아 건별로 it / non_it / unsure를 정한다.
+2차: 1차가 unsure로 두었거나 호출이 실패한 건만 LLM(effort low, 2차용 프롬프트)에 배치로 다시 묻는다.
 3차: 그래도 답이 없으면 키워드 규칙.
 IT 기술과 다른 분야(금융·경영·디자인 등) 지식이 함께 핵심인 융합·애매한 건은 both로 두어 두 트랙 모두에 보낸다.
 목록 메타데이터(제목·주최·분야)만 쓰므로 상세 페이지·포스터 요청 전에 걸러진다.
@@ -104,7 +104,7 @@ def _state(it: Listing) -> dict:
 
 def _ask(client, model: str, effort: str, prompt: str, schema: dict, batch: list[Listing]) -> dict[str, dict]:
     rows = [{"key": it.key, **_state(it)} for it in batch]
-    content = [{"type": "text", "text": f"{prompt}\n\n[목록]\n{json.dumps(rows, ensure_ascii=False)}"}]
+    content = [{"text": f"{prompt}\n\n[목록]\n{json.dumps(rows, ensure_ascii=False)}"}]
     keys = {it.key for it in batch}
     data = call_json(client, model, effort, content, schema)
     return {r["key"]: r for r in data.get("results", []) if r.get("key") in keys}

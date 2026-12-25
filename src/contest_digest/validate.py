@@ -53,6 +53,8 @@ def finalize(ext: Extraction | None, detail: Detail, reasons: list[str]) -> Cont
         data["apply_end"] = meta_end.isoformat()
     elif not ext.apply_end:
         reasons.append("마감일 확인 불가")
+    if ext.reward == "undecided":
+        reasons.append("상금 미정")
     if detail.apply_start and not data.get("apply_start"):
         data["apply_start"] = detail.apply_start.isoformat()
     data["title"] = listing.title  # 원문 제목 우선 (VLM이 줄이거나 자르는 경우 방지)

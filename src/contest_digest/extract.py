@@ -1,8 +1,7 @@
-"""extract 단계: Claude(VLM)에 텍스트와 포스터를 넣어 구조화한다."""
+"""extract 단계: Gemini(VLM)에 텍스트와 포스터를 넣어 구조화한다."""
 
 from __future__ import annotations
 
-import base64
 import io
 import json
 import logging
@@ -25,7 +24,7 @@ JSON_SCHEMA = {
     "additionalProperties": False,
     "required": [
         "title", "host", "category", "topic", "apply_start", "apply_end", "other_dates",
-        "prize_total", "prize_details", "eligibility", "team_size", "submission", "is_competition", "is_it",
+        "prize_total", "prize_details", "eligibility", "team_size", "submission", "is_competition", "reward", "is_it",
     ],
     "properties": {
         "title": {"type": "string"},
@@ -49,41 +48,42 @@ JSON_SCHEMA = {
         "team_size": _STR,
         "submission": _STR,
         "is_competition": {"type": "boolean"},
+        "reward": {"type": "string", "enum": ["cash", "goods", "undecided", "none"]},
         "is_it": {"type": "boolean"},
     },
 }
 
 
-def image_to_base64(raw: bytes, max_side: int) -> str:
-    """포스터를 최대 변 max_side px JPEG로 줄여 base64로 만든다 (Claude 이미지 블록용)."""
+def image_to_jpeg(raw: bytes, max_side: int) -> bytes:
+    """포스터를 최대 변 max_side px JPEG로 줄인다 (base64 인코딩은 SDK가 한다)."""
     img = Image.open(io.BytesIO(raw))
     img = img.convert("RGB")
     img.thumbnail((max_side, max_side))
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=85)
-    return base64.b64encode(buf.getvalue()).decode()
+    return buf.getvalue()
 
 
-def load_posters(detail: Detail, http: HttpClient, settings: Settings) -> tuple[list[str], list[str]]:
-    """포스터를 다운로드해 base64 JPEG로 만든다. 실패한 건 사유만 남기고 건너뛴다."""
-    urls, errors = [], []
+def load_posters(detail: Detail, http: HttpClient, settings: Settings) -> tuple[list[bytes], list[str]]:
+    """포스터를 다운로드해 JPEG로 만든다. 실패한 건 사유만 남기고 건너뛴다."""
+    images, errors = [], []
     for url in detail.poster_urls[: settings.max_posters]:
         try:
             resp = http.get(url, referer=detail.referer)
-            urls.append(image_to_base64(resp.content, settings.image_max_side))
+            images.append(image_to_jpeg(resp.content, settings.image_max_side))
         except Exception as exc:  # noqa: BLE001 - 포스터 실패는 치명적이지 않음
             errors.append(f"포스터 로드 실패: {url} ({type(exc).__name__})")
-    return urls, errors
+    return images, errors
 
 
-def build_content(prompt: str, detail: Detail, images: list[str], char_limit: int, feedback: str | None = None):
-    """이미지를 먼저, 지시·공고 텍스트를 뒤에 둔다 (Claude 권장 순서)."""
+def build_content(prompt: str, detail: Detail, images: list[bytes], char_limit: int, feedback: str | None = None):
+    """이미지를 먼저, 지시·공고 텍스트를 뒤에 둔다."""
     content: list[dict] = [
-        {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}} for b64 in images
+        {"inline_data": {"mime_type": "image/jpeg", "data": jpeg}} for jpeg in images
     ]
-    content.append({"type": "text", "text": f"{prompt}\n\n[공고 텍스트]\n{detail.text[:char_limit]}"})
+    content.append({"text": f"{prompt}\n\n[공고 텍스트]\n{detail.text[:char_limit]}"})
     if feedback:
-        content.append({"type": "text", "text": f"이전 출력이 검증에 실패했습니다: {feedback}\n규칙에 맞게 다시 출력하세요."})
+        content.append({"text": f"이전 출력이 검증에 실패했습니다: {feedback}\n규칙에 맞게 다시 출력하세요."})
     return content
 
 
@@ -119,9 +119,11 @@ class Extractor:
             except Exception as exc:  # noqa: BLE001 - API 오류도 다음 모델로 넘긴다
                 feedback = None
                 log.warning("%s 추출 호출 실패 (%s): %s", detail.listing.key, model, exc)
-        return finalize(None, detail, reasons + ["VLM 추출 실패, 목록 메타데이터만 표시"])
+        contest = finalize(None, detail, reasons + ["VLM 추출 실패, 목록 메타데이터만 표시"])
+        contest.extraction_failed = True
+        return contest
 
 
 def metadata_only(detail: Detail) -> Contest:
-    """Claude API 자격 증명 없이 실행할 때(로컬 dry-run 등) 쓰는 대체 경로."""
+    """Gemini API 키 없이 실행할 때(로컬 dry-run 등) 쓰는 대체 경로."""
     return finalize(None, detail, ["VLM 미사용 (메타데이터만)"])
