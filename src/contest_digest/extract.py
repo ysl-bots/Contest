@@ -24,7 +24,7 @@ JSON_SCHEMA = {
     "additionalProperties": False,
     "required": [
         "title", "host", "category", "topic", "apply_start", "apply_end", "other_dates",
-        "prize_total", "prize_details", "eligibility", "team_size", "submission", "is_competition", "is_it",
+        "prize_total", "prize_details", "eligibility", "team_size", "submission", "is_competition", "reward", "is_it",
     ],
     "properties": {
         "title": {"type": "string"},
@@ -48,6 +48,7 @@ JSON_SCHEMA = {
         "team_size": _STR,
         "submission": _STR,
         "is_competition": {"type": "boolean"},
+        "reward": {"type": "string", "enum": ["cash", "goods", "undecided", "none"]},
         "is_it": {"type": "boolean"},
     },
 }
@@ -118,7 +119,9 @@ class Extractor:
             except Exception as exc:  # noqa: BLE001 - API 오류도 다음 모델로 넘긴다
                 feedback = None
                 log.warning("%s 추출 호출 실패 (%s): %s", detail.listing.key, model, exc)
-        return finalize(None, detail, reasons + ["VLM 추출 실패, 목록 메타데이터만 표시"])
+        contest = finalize(None, detail, reasons + ["VLM 추출 실패, 목록 메타데이터만 표시"])
+        contest.extraction_failed = True
+        return contest
 
 
 def metadata_only(detail: Detail) -> Contest:

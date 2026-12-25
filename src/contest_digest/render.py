@@ -77,12 +77,12 @@ def title(contests: list[Contest], today: date, track: str = "it") -> str:
 
 
 def _excluded(items: list[Listing]) -> list[str]:
-    """공모전 기준(단발성·보상)에 맞지 않는 모집을 접힌 토글로."""
+    """공모전 기준(단발성·현금성 보상)에 맞지 않는 모집을 접힌 토글로."""
     rows = []
     for it in sorted(items, key=lambda x: (x.apply_end or date.max, x.key)):
         end = f" · 마감 {it.apply_end}" if it.apply_end else ""
         rows.append(f"- [{_esc(it.title)}]({it.url}){end}")
-    return ["<details>", f"<summary>공모전이 아닌 모집 {len(items)}건 (서포터즈·참여자 모집 등)</summary>", "", *rows,
+    return ["<details>", f"<summary>공모전이 아닌 모집 · 현금성 보상 없음 {len(items)}건</summary>", "", *rows,
             "", "</details>", ""]
 
 

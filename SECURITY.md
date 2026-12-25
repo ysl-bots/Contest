@@ -7,6 +7,7 @@
 |---|---|---|
 | `ISSUE_TOKEN` (PAT/App 토큰) | Actions secret | 발행 저장소 Issue 작성·잠금, 상호작용 제한(Administration) 조작 |
 | `GEMINI_API_KEY` | Actions secret (LLM을 쓰는 step에만 env로 전달) | 과금 남용. 키는 Gemini API 전용으로 제한하고 노출 시 즉시 폐기·재발급 |
+| `CLAUDE_CODE_OAUTH_TOKEN` (Claude 구독 토큰) | Actions secret, `claude-review.yml`만 사용 | 구독 한도 남용. 수명이 길어 회수 전까지 유효하므로, 노출되면 즉시 폐기하고 `claude setup-token`으로 재발급 |
 | 이 저장소 쓰기 권한 | 워크플로 `contents: write` | 코드·상태 변조, 악성 워크플로 실행 |
 | 발행 Issue 본문 | 구독자에게 알림 발송 | 피싱 링크·악성 콘텐츠 유포 |
 

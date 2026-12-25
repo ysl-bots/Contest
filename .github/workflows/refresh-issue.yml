@@ -1,0 +1,67 @@
+name: refresh-issue
+
+# 이미 발행한 다이제스트 Issue를 VLM으로 다시 추출해 본문을 고친다 (수동 전용).
+on:
+  workflow_dispatch:
+    inputs:
+      it_issue:
+        description: "IT 발행 저장소의 Issue 번호 (비우면 건너뜀)"
+        type: string
+        default: ""
+      non_it_issue:
+        description: "Non-IT 발행 저장소의 Issue 번호 (비우면 건너뜀)"
+        type: string
+        default: ""
+      dry_run:
+        description: "Issue·상태를 바꾸지 않고 결과만 출력"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-digest # 상태 파일을 함께 쓰므로 다이제스트와 겹치지 않게 한다
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Refresh
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_TOKEN: ${{ secrets.ISSUE_TOKEN }}
+          ISSUE_REPO: ${{ vars.ISSUE_REPO }}
+          NON_IT_ISSUE_REPO: ${{ vars.NON_IT_ISSUE_REPO }}
+          VLM_MODEL: ${{ vars.VLM_MODEL }}
+          VLM_FALLBACK_MODEL: ${{ vars.VLM_FALLBACK_MODEL }}
+          VLM_EFFORT: ${{ vars.VLM_EFFORT }}
+          IT_ISSUE: ${{ inputs.it_issue }}
+          NON_IT_ISSUE: ${{ inputs.non_it_issue }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -o pipefail
+          args=()
+          [ -n "$IT_ISSUE" ] && args+=(--it-issue "$IT_ISSUE")
+          [ -n "$NON_IT_ISSUE" ] && args+=(--non-it-issue "$NON_IT_ISSUE")
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          python -m contest_digest refresh "${args[@]}" | tee "$GITHUB_STEP_SUMMARY"
+      - name: Commit state
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(state): refresh $(TZ=Asia/Seoul date +%F)"
+          git push

@@ -33,6 +33,18 @@ def create_issue(token: str, repo: str, title: str, body: str, labels: list[str]
     return int(resp.json()["number"])
 
 
+def get_issue(token: str, repo: str, number: int) -> dict:
+    resp = requests.get(f"{API}/repos/{repo}/issues/{number}", headers=_headers(token), timeout=30)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def update_issue(token: str, repo: str, number: int, body: str) -> None:
+    """본문만 바꾼다. 수정은 구독자에게 알림이 가지 않는다."""
+    resp = requests.patch(f"{API}/repos/{repo}/issues/{number}", headers=_headers(token), json={"body": body}, timeout=30)
+    resp.raise_for_status()
+
+
 def lock_issue(token: str, repo: str, number: int) -> None:
     resp = requests.put(f"{API}/repos/{repo}/issues/{number}/lock", headers=_headers(token), timeout=30)
     resp.raise_for_status()

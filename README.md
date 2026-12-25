@@ -25,8 +25,9 @@ Settings → Secrets and variables → Actions
 
 | 종류 | 이름 | 필수 | 설명 |
 |---|---|---|---|
-| Secret | `GEMINI_API_KEY` | ✅ | Gemini API 키. 없으면 LLM 없이 키워드 분류·메타데이터만 게시 |
+| Secret | `GEMINI_API_KEY` | ✅ | Gemini API 키. 없으면 발행하지 않고 실패 (`--no-llm`·`--dry-run` 제외) |
 | Secret | `ISSUE_TOKEN` | ✅ | fine-grained PAT (Permissions: `Issues: Read and write`, `Administration: Read and write` |
+| Secret | `CLAUDE_CODE_OAUTH_TOKEN` | 선택 | PR 자동 리뷰(`claude-review.yml`)용 Claude 구독 토큰. `claude setup-token`으로 발급. 없으면 리뷰 job만 실패 |
 | Variable | `ISSUE_REPO` | 선택 | IT 발행 저장소 (기본 `ysl-bots/Contest-Subscribe-IT`) |
 | Variable | `NON_IT_ISSUE_REPO` | 선택 | Non-IT 발행 저장소 (기본 `ysl-bots/Contest-Subscribe-Non-IT`) |
 | Variable | `VLM_MODEL` / `VLM_FALLBACK_MODEL` | 선택 | 추출 주·대체 모델 (기본 `gemini-3.8-flash`) |
@@ -45,6 +46,8 @@ Settings → Actions → General → Workflow permissions는 **Read and write**�
 Actions → **weekly-digest** → Run workflow
 - `dry_run` 체크(기본값): Issue를 만들지 않고 트랙별 결과 마크다운을 각 job의 Summary에 출력
 - `dry_run` 해제: 실제 Issue 생성 + 처리 이력 커밋
+
+Actions → **refresh-issue** → Run workflow: 이미 발행한 Issue 번호를 넣으면 다시 추출해 본문을 고칩니다.
 
 ## 로컬 실행
 ```bash
