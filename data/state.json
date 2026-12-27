@@ -9216,17 +9216,8 @@
       "first_seen": "2026-12-28",
       "apply_end": "2027-01-03",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "372944",
-        "title": "[참가자 모집] CAU AI 창업 해커톤",
-        "url": "https://linkareer.com/activity/372944",
-        "host": "(주)스타트런",
-        "apply_end": "2027-01-03",
-        "categories": []
-      }
+      "status": "skipped",
+      "issue": null
     },
     "linkareer:373043": {
       "title": "2027 창작뮤지컬 <청산> 배역·아역·앙상블 공개 오디션",
@@ -9630,17 +9621,11 @@
       "first_seen": "2026-12-28",
       "apply_end": "2027-01-10",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "linkareer",
-        "id": "373390",
-        "title": "NEXT PRODUCT : 피지컬 AI 메이커톤",
-        "url": "https://linkareer.com/activity/373390",
-        "host": "makeitall",
-        "apply_end": "2027-01-10",
-        "categories": []
-      }
+      "status": "sent",
+      "issue": 11,
+      "sent_in": [
+        "it"
+      ]
     },
     "linkareer:373398": {
       "title": "[상하이일보] 상하이 영상 공모전",
@@ -13859,19 +13844,8 @@
       "first_seen": "2026-12-28",
       "apply_end": "2027-02-01",
       "it": true,
-      "status": "pending",
-      "issue": null,
-      "listing": {
-        "source": "wevity",
-        "id": "113095",
-        "title": "AI 에이전트 갈비스 베타테스터 모집 (서포터즈 1기) - 신입 AI 집사 길들이기",
-        "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113095",
-        "host": "주식회사 갈라랩스",
-        "apply_end": "2027-02-01",
-        "categories": [
-          "기타"
-        ]
-      }
+      "status": "skipped",
+      "issue": null
     },
     "wevity:113096": {
       "title": "2027년 고양시대학생멘토단 GOYANG UNIV. 11기 모집",
@@ -13897,10 +13871,11 @@
       "title": "제1회 AI 문해력 경진대회",
       "host": "국제AI실무자격검정원(IAPQB)",
       "first_seen": "2026-12-28",
-      "apply_end": "2027-02-01",
-      "it": true,
+      "apply_end": "2027-01-31",
+      "it": false,
       "status": "pending",
       "issue": null,
+      "moved": true,
       "listing": {
         "source": "wevity",
         "id": "113099",
